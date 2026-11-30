@@ -1,7 +1,7 @@
 const fs = require('fs');
 
-const detailed = JSON.parse(fs.readFileSync('the-kings-advicer/chogathon_top50_detailed.json', 'utf8'));
-const projects = JSON.parse(fs.readFileSync('the-kings-advicer/chogathon_top50_projects.json', 'utf8'));
+const detailed = JSON.parse(fs.readFileSync('the-kings-advicer/data/chogathon_raw/chogathon_top50_detailed.json', 'utf8'));
+const projects = JSON.parse(fs.readFileSync('the-kings-advicer/data/chogathon_raw/chogathon_top50_projects.json', 'utf8'));
 const projMap = new Map(projects.map(p => [p.id, p]));
 
 const categorized = detailed.map(item => {

@@ -70,10 +70,11 @@ node scripts/query-brain.mjs --neighbors "cond_c2_day_zero_primitive" --limit 10
 
 Read `references/02-dual-brain-wall-walk-and-scamper.md`. Never brainstorm from 30,000-foot summaries or the Devpost landing page alone:
 
-> **Hard Stop Rule ("No Primary Receipts = Refusal to Ideate"):** You are FORBIDDEN from entering Phase 3 until you run real external searches and lock at least **3 dated, deep-linked primary receipts** (`[R1]`, `[R2]`, `[R3]`) spanning at least **2 distinct source types** (`CHANGELOG`, `GITHUB_ISSUE`, `USER_COMPLAINT`, `STATUTE_OR_DATA`, `CROWD_CHECK`):
+> **Hard Stop Rule ("No Primary Receipts = Refusal to Ideate"):** You are FORBIDDEN from entering Phase 3 until you run real external searches and lock at least **3 dated, deep-linked primary receipts** (`[R1]`, `[R2]`, `[R3]`) spanning at least **2 distinct source types** (`CHANGELOG`, `GITHUB_ISSUE`, `USER_COMPLAINT`, `STATUTE_OR_DATA`, `CROWD_CHECK`, `DATA_SOURCE`):
 > - **`[R1]` Sponsor Fresh Primitive OR Practitioner Rail & Judge Profile:** Exact `CHANGELOG` / release / docs URL + date/version for `C2` SDK rooms, OR verified practitioner rail + judge-company/rubric receipt for `C10-B`/`C11` no-SDK rooms.
 > - **`[R2]` Real Open Wound:** Exact `GITHUB_ISSUE` (`#number`), `USER_COMPLAINT` (forum/Reddit/Discord thread), or `STATUTE_OR_DATA` incident with a hard number.
 > - **`[R3]` Crowd Saturation Check (`CROWD_CHECK`):** Verified prior winners or active submissions in that exact ecosystem/track so `Layer-2 Crowd Collision` (and `Judge-Company Collision`) is proven, not guessed.
+> - **`[R4]` Data Source Receipt (`DATA_SOURCE` — Mandatory for every live feed/API named in any pitch and every Channel 4 Wild Domain Jump):** For every live feed or API named in the pitch, log one tested URL, its HTTP status code (e.g., `200 OK`) or `SENSOR_OK` capture, and one real sample line (`sample: "..."`). **No `[R4]` receipt means that data source cannot appear in the pitch.** `research-gate.mjs` hard-fails when `[R4]` is missing.
 >
 > **Honesty Fallback:** If the environment has no live web access or sponsor docs are private, NEVER fabricate URLs, dates, or issues—stop immediately and ask the user for the primary docs/links, or stamp `[UNVERIFIED — NO LIVE RESEARCH]` (which intentionally fails `research-gate.mjs` so unverified ideation is never disguised as verified).
 
@@ -100,8 +101,8 @@ Using the 5 Cerebral Lobes (`Frontal`, `Parietal`, `Temporal`, `Occipital`, `Ins
      - *Axis B:* An overlooked blue-collar or back-office trade buried in manual verification, paper handoffs, or slow reconciliation.
      - *Axis C:* An everyday physical-world, civic, biological, or public-space environment nobody in this hackathon room is looking at.
   3. **Live Discovery Search + 3 Hard Reality Filters (Must pass ALL 3 before entering Phase 4):**
-     - *Load-Bearing Filter:* Why can't a plain database or standard cloud API do this? If the sponsor primitive is decorative in the foreign world, kill the collision immediately.
-     - *Zero-Mock Live Data Filter:* Run a live search to verify a real public API, open telemetry stream, or device sensor (`200 OK` or live capture) you can wire in 48 hours so nothing is faked with mock sliders.
+     - *Load-Bearing Filter:* Why can't a plain database or standard cloud API do this? **Also ask: can a regex, parser, or plain code do this?** If the sponsor AI only handles structured, rule-based input, kill it. The AI must own messy input that a parser cannot read.
+     - *Zero-Mock Live Data Filter:* Run a live search and live HTTP/sensor test to verify every public API, open telemetry stream, or device sensor (`200 OK` + real sample line logged as `[R4] DATA_SOURCE`) you can wire in 48 hours so nothing is faked or claimed untested.
      - *"Not Doing Too Much" Scope Filter:* Can one tight 15-second working loop ship cleanly without regulatory approval or unavailable hardware?
 
 Consult `references/05-empirical-winner-index.md` or run `node scripts/query-brain.mjs --creativity inversion` to sharpen novelty.
@@ -132,15 +133,26 @@ Read `references/03-framing-engineering-and-hooks.md`. Select the winning Birth 
 3. **Deterministic Verification (Research Gate + Plain-English Slop, Tagline & Hero Linter):** Before outputting candidates to the user, validate primary-research grounding, calendar/Step-Zero reality, plain-English readability, AND submission card clarity (`frame-lint.mjs` blocks **AF3 empty AI hype** (`-2.5 pp`), **AF6 Technical Jargon Walls**, and **AF7** `--tagline` `> 35`-word walls (`-1.3 pp`) while welcoming crisp 11–25 word 1–2 sentence descriptions with a concrete metric (`+6.2 pp`) and optional `--hero` `<= 12`-word H1 headlines; all checks must exit `code === 0`):
 
 ```bash
-node scripts/research-gate.mjs --require-step0 --today <YYYY-MM-DD> --file <advisory-report.md>
+node scripts/research-gate.mjs --require-step0 --require-data-receipt --today <YYYY-MM-DD> --file <advisory-report.md>
 node scripts/frame-lint.mjs --text "<Candidate 4-Line Birth Frame>"
 node scripts/frame-lint.mjs --tagline --text "<11-to-25-word 1-2 sentence Submission Card Tagline>"
 node scripts/frame-lint.mjs --hero --text "<Optional <=12-word Landing Page H1 Headline>"
 ```
 
-### Phase 6: Dual-Score Report, Hostile Pre-Mortem & Human Taste Selection
+### Phase 6: Dual-Score Report, Hostile Critic Pass & Human Taste Selection
 
-Present the final advisory cleanly using the template below. Never average the two scores (10/10 engineering/framing cannot rescue an Hour-1 clone, and 10/10 concept loses behind a 3-paragraph setup wall). **Anti-Sycophancy & Auto-Disqualify Cap:** Never claim *"zero peers"* or assign `>= 8/10` without writing a 3-point `How This Loses on Sunday` pre-mortem, and **cap any candidate missing a Step-Zero requirement (e.g., wrong chain network, missing live backend, missed roll call) at `<= 3/10`**. End by handing the **Insula Taste Call** to the user.
+Present the final advisory cleanly using the template below. Never average the two scores (10/10 engineering/framing cannot rescue an Hour-1 clone, and 10/10 concept loses behind a 3-paragraph setup wall).
+
+**Anti-Sycophancy, Separate Hostile Critic & Hard Score Caps:**
+- **Separate Adversarial Grader Pass:** Never let the same unchallenged drafting pass grade its own ideas `9/10`. Run Phase 4 & Phase 6 scoring in a **separate hostile critic pass** (a fresh subagent or explicit attack pass told to disprove load-bearingness and try to score the candidate `<= 5/10`). Every score `>= 7/10` must cite a tested fact, not a feeling.
+- **Mandatory Honesty Block:** Before giving any score, explicitly list **`What I Could Not Verify`** (every untested endpoint, unverified assumption, or unproven constraint).
+- **Hard Automatic Score Caps:**
+  - Missing any Step-Zero requirement (wrong network, missing live backend, missed roll call) -> cap **both scores at `<= 3/10`**.
+  - Sponsor AI only handles structured, rule-based input that a regex/parser can read -> cap **Idea score at `<= 5/10`**.
+  - Any live-data or capability claim named in the pitch without a verified receipt (`[R1]`–`[R4]`) -> cap **both scores at `<= 6/10`** (or cut the untested claim before scoring).
+  - Never claim *"zero peers"* or assign `>= 8/10` without writing a 3-point `How This Loses on Sunday` pre-mortem.
+
+End by handing the **Insula Taste Call** to the user.
 
 ```markdown
 # The King's Advicer: <Hackathon Name>
@@ -154,15 +166,17 @@ Present the final advisory cleanly using the template below. Never average the t
 - **Mandatory Deliverables & Rules:** `<live working POST URL, template, roll call, demo video cap>`
 
 ## Primary Research Receipts (Phase 2 Verified)
-| ID | Source Type | Primary URL / Issue | Date / Ver | Verified Finding |
+| ID | Source Type | Primary URL / Issue | Date / Ver / Status | Verified Finding / Sample Line |
 | :--- | :--- | :--- | :--- | :--- |
 | **[R1]** | `CHANGELOG` | `<deep URL>` | `<YYYY-MM-DD / vX.Y>` | `<concrete capability or limit>` |
 | **[R2]** | `GITHUB_ISSUE` | `<deep URL>` | `<YYYY-MM-DD / #num>` | `<concrete user/dev wound + metric>` |
 | **[R3]** | `CROWD_CHECK` | `<deep URL>` | `<YYYY-MM>` | `<what prior/current teams already built>` |
+| **[R4]** | `DATA_SOURCE` | `<tested live endpoint URL>` | `<YYYY-MM-DD / HTTP 200 OK>` | `sample: "<one real sample line from response>"` |
 
 ## Candidate 1: <Project Concept Name> *(Channel: Category Port / Brand-New Native / Contrarian Inversion)*
-- **Idea & Condition Fit:** `X/10` · **Framing & Judge Conversion:** `Y/10` *(capped <= 3/10 if any Step-Zero requirement is missing)*
-- **Grounded In:** `[R1]`, `[R2]` *(which verified receipt(s) birthed or inverted this concept)*
+- **What I Could Not Verify:** `<explicit list of untested endpoints, assumptions, or risks — written BEFORE scoring>`
+- **Idea & Condition Fit:** `X/10` · **Framing & Judge Conversion:** `Y/10` *(hard caps: `<= 3/10` missing Step Zero; `<= 5/10` Idea if AI only parses structured input; `<= 6/10` if any pitch claim lacks a receipt)*
+- **Grounded In:** `[R1]`, `[R2]`, `[R4]` *(every claimed live feed/capability must map to a tested receipt)*
 - **Revenue / Business Wedge (`C3`/`C5` required):** Who pays, why outside liquidity/users arrive, or why free infra is explicitly scoped.
 - **4-Line Birth Frame:**
   1. *Hook:* ...

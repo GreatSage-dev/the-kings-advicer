@@ -21,12 +21,13 @@ Pain is not one-dimensional. Studying 1,005 external winners proves humans react
 ### Step A: Wide Primary Dragnet (**Hard Phase 2 Research Gate**)
 Before brainstorming, inspect real external primary sources (never marketing blurbs or the Devpost landing page alone) and enforce `scripts/research-gate.mjs` (`exit code === 0`):
 
-- **5 Allowed `Source Type` Tags** *(collect at least 3 dated, deep-linked receipts across $\ge 2$ distinct types, including $\ge 1$ non-`CHANGELOG` wound/crowd source)*:
+- **6 Allowed `Source Type` Tags** *(collect at least 3 dated, deep-linked receipts across $\ge 2$ distinct types, including $\ge 1$ non-`CHANGELOG` wound/crowd source, plus `[R4] DATA_SOURCE` for every live feed/API named in the pitch)*:
   1. **`CHANGELOG`:** Sponsor `<90-day` release notes, newly shipped hooks, precompiles, APIs, permissions, or edge models.
   2. **`GITHUB_ISSUE`:** Open maintainer pain (`is:issue is:open sort:comments-desc`), PRs, SDK bug reports (`#num`), or error threads.
   3. **`USER_COMPLAINT`:** Practitioner threads on Reddit / HN / X / Discord pairing the domain with `"workaround"`, `"manually"`, `"spreadsheet"`, `"impossible"`, `"annoying"`, `"broken"`.
   4. **`STATUTE_OR_DATA`:** Concrete public incident, regulatory statute, dataset, or quantitative benchmark casualty count.
   5. **`CROWD_CHECK`:** Prior winners or live project galleries proving what 20 average teams already built so `Layer-2 Crowd Collision` is verified, not guessed.
+  6. **`DATA_SOURCE` (`[R4]`):** Tested live external API/feed URL, explicit HTTP status code (`200 OK`) or `SENSOR_OK`, and one real sample line. No receipt means that data source cannot appear in the pitch.
 - **Anti-Bluff Bans (`research-gate.mjs` Hard-Fails):**
   - Bare marketing root homepages (e.g. `https://example.org/` or `https://vendor.com/`) with no deep path.
   - Devpost-only citations (reading only the hackathon page and inventing pains).
@@ -98,8 +99,8 @@ Instead of picking from a fixed list of industries, invert that exact extreme pr
 
 ### Step 3: Live Discovery Search + The 3 Hard Reality Filters
 For each candidate world derived in Step 2, run a **live external search** to locate an authentic practitioner pain AND a real public live data feed/sensor/API — never inventing feeds from memory. A Domain Jump candidate ONLY enters Phase 4 if it clears **all three gates**:
-1. **Load-Bearing Filter:** *Why can't a normal database or standard cloud API do this?* If the sponsor's tech is merely bolted onto a cool foreign topic with no genuine technical necessity, kill it immediately and test another axis.
-2. **Zero-Mock Live Data Filter:** *Can you verify and wire a real live public API, open telemetry source, or local hardware sensor (`200 OK` or live capture) in 48 hours?* If the demo requires fake sliders or imaginary data, kill it.
+1. **Load-Bearing Filter:** *Why can't a normal database or standard cloud API do this?* **Also ask: can a regex, parser, or plain code do this?** If the sponsor AI only handles structured, rule-based input, kill it immediately — the AI must own messy text/input that a parser cannot reliably read.
+2. **Zero-Mock Live Data Filter (`[R4]` Enforced):** *Can you verify and wire a real live public API, open telemetry source, or local hardware sensor (`200 OK` + real sample line logged as `[R4] DATA_SOURCE`) in 48 hours?* If the demo requires fake sliders, imaginary data, or an untested feed, kill it or strip that claim.
 3. **"Not Doing Too Much" Scope Filter:** *Can ONE crisp 15-second working loop ship cleanly without regulatory certification or unavailable hardware?* Keep the mechanism razor-thin and demonstrably real.
 
 ### Step 4: Head-to-Head Room Showdown (Phase 6)

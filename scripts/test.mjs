@@ -498,6 +498,47 @@ check("research-gate.mjs enforces primary research receipts (exit 0) and blocks 
   const step0Pass = validateResearchGate(withStep0, { today: "2026-10-15", requireStep0: true });
   assert.equal(step0Pass.ok, true, `Expected complete Step Zero report to pass: ${step0Pass.failures.join("; ")}`);
   assert.equal(runRG(["--require-step0", "--today", "2026-10-15", "--text", withStep0]).status, 0);
+
+  // 10. [R4] DATA_SOURCE receipt enforcement: Wild Domain Jump / live API claim without [R4] FAILS (exit 1)
+  const wildNoR4 = [
+    withStep0,
+    "",
+    "## Candidate 4: UntestedFeed *(Channel 4: Wild Domain Jump)*",
+    "- **Grounded In:** `[R1]`, `[R3]`",
+    "- Pulls live public telemetry feeds and decodes cryptic bulletins offline.",
+  ].join("\n");
+  const wildFail = validateResearchGate(wildNoR4, { today: "2026-10-15", requireStep0: true });
+  assert.equal(wildFail.ok, false, "Expected Channel 4 Wild Domain Jump without DATA_SOURCE [R4] to fail");
+  assert.ok(wildFail.failures.some((f) => f.includes("DATA_SOURCE")), `Unexpected failure: ${wildFail.failures.join("; ")}`);
+  assert.equal(runRG(["--require-step0", "--require-data-receipt", "--today", "2026-10-15", "--text", wildNoR4]).status, 1);
+
+  // 10b. DATA_SOURCE receipt missing HTTP status code or sample snippet FAILS (exit 1)
+  const badR4MissingStatus = [
+    validDossier,
+    "| **[R4]** | `DATA_SOURCE` | https://api.public-feed.gov/v1/bulletins?format=json | 2026-10-15 | Endpoint supposedly returns live JSON bulletins for operators. |",
+  ].join("\n");
+  const badR4Res = validateResearchGate(badR4MissingStatus, { dossierOnly: true, requireDataReceipt: true });
+  assert.equal(badR4Res.ok, false, "Expected DATA_SOURCE without HTTP status and sample line to fail");
+  assert.ok(badR4Res.failures.some((f) => f.includes("HTTP status code")));
+  assert.ok(badR4Res.failures.some((f) => f.includes("real sample payload")));
+
+  // 10c. Valid [R4] DATA_SOURCE (URL + 200 OK + sample line) cited by Channel 4 PASSES (exit 0)
+  const validWithR4 = [
+    "## Step Zero: Mandatory Eligibility & Cutoff",
+    "- Network: Web",
+    "- Deadline: 2026-11-30 22:00 UTC",
+    "- Deliverables: Live working URL, GitHub repo, and 3-minute demo video",
+    "## Primary Research Receipts",
+    validDossier,
+    "| **[R4]** | `DATA_SOURCE` | https://api.public-feed.gov/v1/bulletins?format=json | 2026-10-15 (HTTP 200 OK) | sample: `{\"id\":\"B-42\",\"text\":\"Temporary closure east lane until 1800Z\"}` |",
+    "",
+    "## Candidate 4: TestedJump *(Channel 4: Wild Domain Jump)*",
+    "- **Grounded In:** `[R1]`, `[R4]`",
+    "- Pulls live public telemetry feeds and summarizes unstructured text bulletins locally.",
+  ].join("\n");
+  const r4Pass = validateResearchGate(validWithR4, { today: "2026-10-15", requireStep0: true, requireDataReceipt: true });
+  assert.equal(r4Pass.ok, true, `Expected complete [R4] Wild Domain Jump report to pass: ${r4Pass.failures.join("; ")}`);
+  assert.equal(runRG(["--require-step0", "--require-data-receipt", "--today", "2026-10-15", "--text", validWithR4]).status, 0);
 });
 
 await check("submit-audit.mjs blocks blank demo_url, 404 POST fakeouts, auth walls, and unconfirmed rulebook traps (exit 1) and passes valid live apps (exit 0)", async () => {

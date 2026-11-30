@@ -21,6 +21,7 @@ export const ALLOWED_SOURCE_TYPES = [
   "USER_COMPLAINT",
   "STATUTE_OR_DATA",
   "CROWD_CHECK",
+  "DATA_SOURCE",
 ];
 
 const WOUND_OR_CROWD_TYPES = new Set([
@@ -35,9 +36,19 @@ const RECEIPT_LINE_RE = /^\s*(?:\|\s*)?(?:[-*]\s*)?(?:\*\*|`)?\[(R\d+)\](?:\*\*|
 const SOURCE_TYPE_RE = new RegExp(`\\b(${ALLOWED_SOURCE_TYPES.join("|")})\\b`);
 const URL_EXTRACT_RE = /https?:\/\/[^\s<>|"'\]]+/gi;
 const DATE_OR_VERSION_RE = /(?:\b(?:202\d|v\d+\.\d+|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b|#\d+\b)/i;
+const HTTP_STATUS_OR_SENSOR_RE = /(?:\b(?:http\s*|status[:=\s]*)?(?:200|201|204)\b|\b200\s*ok\b|\bSENSOR_OK\b|\bLOCAL_CAPTURE\b)/i;
+const DATA_SAMPLE_RE = /(?:`[^`]{6,}`|"[^"]{6,}"|'[^']{6,}'|\bsample\s*[:=]\s*\S+)/i;
+const LIVE_FEED_OR_JUMP_RE = /(?:\bChannel\s*4\b|\bWild\s+Domain\s+Jump\b|\blive\s+[a-z0-9/_-]+(?:\s+[a-z0-9/_-]+){0,3}\s+(?:api|apis|feed|feeds|telemetry|stream|streams|endpoint|endpoints)\b)/i;
 
 function parseArgs(argv) {
-  const args = { dossierOnly: false, minReceipts: 3, json: false, today: null, requireStep0: false };
+  const args = {
+    dossierOnly: false,
+    minReceipts: 3,
+    json: false,
+    today: null,
+    requireStep0: false,
+    requireDataReceipt: false,
+  };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === "--text" && argv[i + 1] !== undefined) args.text = argv[++i];
@@ -46,6 +57,7 @@ function parseArgs(argv) {
     else if (k === "--min-receipts" && argv[i + 1]) args.minReceipts = Math.max(1, parseInt(argv[++i], 10) || 3);
     else if (k === "--today" && argv[i + 1]) args.today = argv[++i];
     else if (k === "--require-step0") args.requireStep0 = true;
+    else if (k === "--require-data-receipt") args.requireDataReceipt = true;
     else if (k === "--json") args.json = true;
   }
   return args;
@@ -127,7 +139,7 @@ function hasDeepPath(parsedUrl) {
 
 export function validateResearchGate(
   rawText,
-  { dossierOnly = false, minReceipts = 3, today = null, requireStep0 = false } = {}
+  { dossierOnly = false, minReceipts = 3, today = null, requireStep0 = false, requireDataReceipt = false } = {}
 ) {
   const text = (rawText || "").trim();
   const { todayStr, todayMs } = resolveToday(today);
@@ -227,6 +239,20 @@ export function validateResearchGate(
       );
     }
 
+    if (sourceType === "DATA_SOURCE") {
+      if (!HTTP_STATUS_OR_SENSOR_RE.test(line)) {
+        failures.push(
+          `Receipt [${id}] (DATA_SOURCE) is missing an explicit tested HTTP status code (e.g., 200 OK) or SENSOR_OK capture marker.`
+        );
+      }
+      const lineWithoutTypeTag = line.replace(/`DATA_SOURCE`/g, "").replace(/`\[(R\d+)\]`/gi, "");
+      if (!DATA_SAMPLE_RE.test(lineWithoutTypeTag)) {
+        failures.push(
+          `Receipt [${id}] (DATA_SOURCE) is missing a real sample payload line (quote or backtick a concrete sample excerpt from the tested response).`
+        );
+      }
+    }
+
     const { dateIso, dateMs } = parseReceiptDate(line);
     receipts.push({ id, sourceType, urls: rawUrls, finding: strippedFact, dateIso, dateMs });
   }
@@ -324,9 +350,19 @@ export function validateResearchGate(
     );
   }
 
+  const dataSourceIds = new Set(receipts.filter((r) => r.sourceType === "DATA_SOURCE").map((r) => r.id));
+  const bodyTextForDataCheck = bodyLines.join("\n");
+  const needsDataReceipt =
+    requireDataReceipt || (!dossierOnly && LIVE_FEED_OR_JUMP_RE.test(bodyTextForDataCheck));
+  if (needsDataReceipt && dataSourceIds.size === 0) {
+    failures.push(
+      "Data Source Receipt Failure: Missing [R4] DATA_SOURCE receipt. Every live feed/API named in the pitch (and any Channel 4 Wild Domain Jump) requires a tested URL, HTTP status code (e.g., 200 OK), and one real sample line."
+    );
+  }
+
   let candidateCount = 0;
   if (!dossierOnly) {
-    const bodyText = bodyLines.join("\n");
+    const bodyText = bodyTextForDataCheck;
     const bodyCitations = [...bodyText.matchAll(/\[(R\d+)\]/gi)].map((m) => m[1].toUpperCase());
     for (const cid of bodyCitations) {
       if (!receiptIds.has(cid)) {
@@ -353,6 +389,14 @@ export function validateResearchGate(
         for (const cid of blockCitations) {
           if (!receiptIds.has(cid)) {
             failures.push(`"${label}" cites dangling receipt [${cid}] which does not exist in Primary Research Receipts.`);
+          }
+        }
+        if (LIVE_FEED_OR_JUMP_RE.test(block) && dataSourceIds.size > 0) {
+          const citesDataSource = blockCitations.some((cid) => dataSourceIds.has(cid));
+          if (!citesDataSource) {
+            failures.push(
+              `"${label}" claims a live external feed/API or Wild Domain Jump without citing a declared DATA_SOURCE ([R4]) receipt.`
+            );
           }
         }
       }
@@ -396,6 +440,7 @@ if (isMain) {
     minReceipts: args.minReceipts,
     today: args.today,
     requireStep0: args.requireStep0,
+    requireDataReceipt: args.requireDataReceipt,
   });
 
   if (args.json) {
