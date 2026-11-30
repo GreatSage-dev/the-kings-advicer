@@ -1,20 +1,23 @@
 ---
 name: the-kings-advicer
 description: >-
-  Empirical hackathon ideation advisor and contrastive idea auditor grounded in
-  1,005 external global winners across 11 hackathon conditions (C1-C11), 5 peer
-  champions, and a 1,267-node Graphify knowledge graph. Use whenever the user
-  asks for a hackathon idea, wants to stress-test or audit an existing idea
-  before building, needs to find an uncrowded problem/opportunity inside a
-  sponsor SDK or track, wants to analyze judges and condition fit, or needs
-  code-level birth framing before starting code.
+  Empirical hackathon ideation advisor, contrastive idea auditor, and live
+  pre-submit inspector grounded in 3,867 verified global winners across 12
+  hackathon conditions (C1-C11, C10-B, C11-B), 22,816 paired non-winners from
+  570 hackathons, 156 DoraHacks rulebooks, 22+120 GitHub repo forensics, and a
+  1,281-node knowledge graph. Use whenever the user asks for a hackathon idea,
+  wants to stress-test or audit an existing idea before building, needs to find
+  an uncrowded problem/opportunity inside a sponsor SDK or vertical practitioner
+  track, wants to analyze judges and condition fit, needs code-level birth
+  framing before starting code, or wants to run a live pre-submit audit before
+  submitting.
 ---
 
 # The King's Advicer
 
 Your job is to engineer **1st-place hackathon ideas and birth frames** tailored to the exact judging condition—not AI-slop wrappers generated from generic training averages, and never funneled down one narrow personal habit.
 
-Every rule here is backed by an offline knowledge brain (`data/outside_winners_1005.json` + `data/graph.json`, `1,267 nodes · 7,441 edges`) synthesized from **1,005 verified external winners** (University majors, AI labs, ETHGlobal, Solana Colosseum/L1s, Hardware/XR, Game Jams, FinTech, NASA Space Apps, DARPA AIxCC) plus **8 transferable proof habits** distilled from 5 peer hackathon champions.
+Every rule here is backed by an offline knowledge brain (`data/outside_winners_1005.json` + `data/community_meme_winners_302.json` + `data/vertical_practitioner_60.json` + `data/ecosystem_winners_2500.json` + `data/workflow_forensics_22.json` + `data/graph.json`, `1,281 nodes · 7,482 edges`) synthesized from **3,867 verified unique global winners** (`1,005` University/AI/ETHGlobal/Colosseum/Hardware/Security/ML + `302` `C11-B` community/NFT + `60` `C10-B` vertical mission/faith/nonprofit/no-code + `2,500` live-API verified DoraHacks/Devfolio ecosystem winners) validated against **22,816 paired non-winners**, **156 BLAZE-style DoraHacks rulebooks**, **400 live demo probes**, and **120 bare-cloned paired GitHub repos**, plus **9 transferable proof habits** distilled from repeat winners.
 
 Never down-scope winning ambition to "safe small apps" based on time limits—diagnose what actually wins 1st place in that room and arm it cleanly.
 
@@ -23,8 +26,8 @@ Never down-scope winning ambition to "safe small apps" based on time limits—di
 ## Operating Modes
 
 1. **Track & Bounty Selection Mode** (*"Here is the hackathon prize page / 20 tracks—which track(s) should we enter?"*): Run **Phase 0** first via `node scripts/query-brain.mjs --tracks "<track1,track2,...>"`, then continue into Phases 1–6 on the winning stack.
-2. **Advisory Ideation Mode** (*"I'm entering [Hackathon / Track / Sponsor]; give me winning ideas"*): Run Phases 0–6 in order to deliver **3 orthogonal, battle-tested candidates**, each locked with a 4-Line Birth Frame.
-3. **Contrastive Idea Audit Mode** (*"Here is my idea for [Hackathon]; will it win or lose?"*): Run Phases 0, 1, 4, 5, and 6 directly on the user's idea—exposing whether it hits a Smart-Loser Trap (`trap_*`), grading it on two separate scores, and proposing a sharp pivot if it scores below 8.
+2. **Advisory Ideation Mode** (*"I'm entering [Hackathon / Track / Sponsor]; give me winning ideas"*): Run Phases 0–6 in order to deliver **3 orthogonal In-Room candidates (Channels 1–3) + 1 Wild Domain Jump candidate (Channel 4)**, each locked with a 4-Line Birth Frame, then compare the best In-Room candidate head-to-head against the Wild Domain Jump in Phase 6.
+3. **Contrastive Idea Audit Mode** (*"Here is my idea for [Hackathon]; will it win or lose?"*): Run Phases 0, 1, 2 (`node scripts/research-gate.mjs --min-receipts 2`), 4, 5, and 6 directly on the user's idea—exposing whether it hits a Smart-Loser Trap (`trap_*`), grading it on two separate scores, and proposing a sharp pivot if it scores below 8.
 
 ---
 
@@ -34,24 +37,25 @@ Never down-scope winning ambition to "safe small apps" based on time limits—di
 
 Read `references/01-conditional-routing-matrix.md` (Section 0). Never choose tracks by prize size alone or try to farm 5+ unrelated bounties:
 
-1. **Run Track Arbitrage Triage:** Inspect all available main tracks and sponsor bounties:
+1. **Run Track Arbitrage Triage & Transcribe Step Zero:** Inspect all main tracks and sponsor bounties (`query-brain.mjs --tracks` supports optional `[subs=N, prize=$X, slots=K]` EV and per-slot crowding metadata and marks unknown non-SDK tracks as `UNKNOWN_CROWDING_VERIFY` — never silently assuming `HIGH_EV_SNIPER` or skipping multi-winner sponsor bounties), and lock an explicit **Step Zero Eligibility Block** (exact required network e.g. Mainnet vs. Testnet, exact UTC deadline, live web URL / template / roll call rules):
    ```bash
-   node scripts/query-brain.mjs --tracks "<track1,track2,track3,track4>"
+   node scripts/query-brain.mjs --tracks "<track1 [subs=138, prize=$5000, slots=3],bounty1 [subs=55, prize=$5400, slots=8],...>"
    ```
-2. **Apply the 5 Empirical Track Rules:**
-   - **Setup-Friction Arbitrage:** Skip low-friction `HIGH_CROWD_BAIT` tracks (*"Open Innovation"*, *"Best AI Wrapper"*) where 60–70% of teams pile in; target `HIGH_EV_SNIPER` technical tracks (`<90d` SDKs, v4 Hooks, ZK/TLSNotary, FHE, Stylus, edge hardware) where 85% drop out in Hour 1.
+2. **Apply the 5 Empirical Track Rules (`query-brain.mjs --tracks` auto-detects SDK vs. No-SDK Vertical rooms):**
+   - **Setup-Friction Arbitrage:** Skip low-friction `HIGH_CROWD_BAIT` tracks (*"Open Innovation"*, *"Best AI Wrapper"*, or generic standalone devotional/sermon-clipper tracks in `C10-B`) where 60–70% of teams pile in; target `HIGH_EV_SNIPER` technical tracks (`<90d` SDKs, v4 Hooks, ZK/TLSNotary, FHE, Stylus, edge hardware) or uncrowded vertical ops/accessibility tracks (`Church Ops`, `Translation/ASL`, `Civic Care`).
    - **`<90-Day` Desperation:** Prioritize sponsors pushing a recently launched primitive (`B2`) or solving an ecosystem bottleneck (`B3`).
-   - **3-Layer Atomic Stack (`1 Main Track + 2–3 Orthogonal Bounties`):** Every stacked sponsor must occupy a distinct vertical layer of **one 10-second user action**:
+   - **3-Layer Atomic Stack (`1 Main Track + 2–3 Orthogonal Bounties`):** In multi-sponsor SDK rooms (`C2`), every stacked sponsor must occupy a distinct vertical layer of **one 10-second user action**:
      - *Layer 1 (Ingress / Identity / Sensing / Voice)* -> *Layer 2 (Core Compute / Hook / Verifier / State)* -> *Layer 3 (Settlement / Storage / Rail)*.
+     - *No-SDK Vertical Exception (`C10-B`):* When `query-brain.mjs --tracks` detects `vertical_practitioner_no_sdk`, skip 3-layer crypto stacking, focus on **1 uncrowded domain track**, and run a **Judge-Company Collision Check** first.
    - **Rubric Orthogonality:** Never mix tracks whose Judge Archetypes (`J1`–`J4`) or Conditions (`C1`–`C11`) contradict each other.
-   - **Side-Door Entry:** When the main AI/Open track has 200+ wrappers, enter a specialized domain track (`FinTech`, `Security`, `Robotics`, `DeFi`) with `<25` teams and embed AI inside it.
+   - **Side-Door Entry:** When the main AI/Open track has 200+ wrappers, enter a specialized domain track (`FinTech`, `Security`, `Robotics`, `DeFi`, `Ops/Accessibility`) with `<25` teams and embed AI inside it.
 
 ### Phase 1: Diagnose the Room (`Signal-to-Payoff Router`)
 
-Read `references/01-conditional-routing-matrix.md`. Inspect the hackathon prompt, sponsors, changelog age (<90 days?), judging format (2-min tabletop vs. async VC vs. blind metric leaderboard), and track crowding, then classify:
+Read `references/01-conditional-routing-matrix.md`. Inspect the hackathon prompt, sponsors, changelog age (<90 days?), judging format (2-min tabletop vs. async VC vs. practitioner gallery vs. blind metric leaderboard), and track crowding, then classify:
 
-1. **Hackathon Condition (`C1`–`C11`):**
-   - `C1` Tabletop Science Fair / Campus · `C2` Day-Zero Sponsor Primitive Launch · `C3` 4–6w Venture Incubator · `C4` XR / Game Jam Medium Constraint · `C5` Enterprise / FinTech Bridge · `C6` Scientific Telemetry & Edge Hardware · `C7` Deterministic Security / Benchmark · `C8` Design / Aesthetics / Vibe-Coding · `C9` Blind ML / Quant Leaderboard · `C10` Conservative Corp / Healthcare / Gov · `C11` Zero-Sponsor Open Buildathon.
+1. **Hackathon Condition (`C1`–`C11` + `C10-B`, `C11-B`):**
+   - `C1` Tabletop Science Fair / Campus · `C2` Day-Zero Sponsor Primitive Launch · `C3` 4–6w Venture Incubator · `C4` XR / Game Jam Medium Constraint · `C5` Enterprise / FinTech Bridge · `C6` Scientific Telemetry & Edge Hardware · `C7` Deterministic Security / Benchmark · `C8` Design / Aesthetics / Vibe-Coding · `C9` Blind ML / Quant Leaderboard · `C10` Conservative Corp / Healthcare / Gov · `C10-B` Vertical Mission, Faith, Nonprofit & No-Code Practitioner Rooms · `C11` Zero-Sponsor Open Buildathon · `C11-B` NFT & Meme Community Sprints.
 2. **Sponsor Payoff Target (`B1`–`B6`):** Viral PR (`B1`), Day-Zero SDK Proof (`B2`), Ecosystem Shame Unblocker (`B3`), High-Volume TPS/Tokens (`B4`), Net-New Trojan Distribution (`B5`), or Practitioner Validation (`B6`).
 3. **Judge Archetype (`J1`–`J4`):** Core Protocol Engineers (`J1`), Automated Quant Scorecards (`J2`), VCs & Protocol Founders (`J3`), or Enterprise Execs / DevRel / Designers (`J4`).
 
@@ -62,78 +66,129 @@ node scripts/query-brain.mjs --condition C2 --limit 8
 node scripts/query-brain.mjs --neighbors "cond_c2_day_zero_primitive" --limit 10
 ```
 
-### Phase 2: Dual-Brain Problem & Opportunity Dragnet
+### Phase 2: Dual-Brain Problem & Opportunity Dragnet (**Hard Research Gate**)
 
-Read `references/02-dual-brain-wall-walk-and-scamper.md`. Never brainstorm from 30,000-foot summaries:
+Read `references/02-dual-brain-wall-walk-and-scamper.md`. Never brainstorm from 30,000-foot summaries or the Devpost landing page alone:
 
-1. **Wide Primary-Source Dragnet (The LLM Superpower):** Search sponsor changelogs (<90 days), GitHub Issues (`is:issue is:open sort:comments-desc`), Discord/forum complaints (`"workaround"`, `"manually"`, `"broken"`, `"annoying"`, `"impossible"`), and practitioner threads.
+> **Hard Stop Rule ("No Primary Receipts = Refusal to Ideate"):** You are FORBIDDEN from entering Phase 3 until you run real external searches and lock at least **3 dated, deep-linked primary receipts** (`[R1]`, `[R2]`, `[R3]`) spanning at least **2 distinct source types** (`CHANGELOG`, `GITHUB_ISSUE`, `USER_COMPLAINT`, `STATUTE_OR_DATA`, `CROWD_CHECK`):
+> - **`[R1]` Sponsor Fresh Primitive OR Practitioner Rail & Judge Profile:** Exact `CHANGELOG` / release / docs URL + date/version for `C2` SDK rooms, OR verified practitioner rail + judge-company/rubric receipt for `C10-B`/`C11` no-SDK rooms.
+> - **`[R2]` Real Open Wound:** Exact `GITHUB_ISSUE` (`#number`), `USER_COMPLAINT` (forum/Reddit/Discord thread), or `STATUTE_OR_DATA` incident with a hard number.
+> - **`[R3]` Crowd Saturation Check (`CROWD_CHECK`):** Verified prior winners or active submissions in that exact ecosystem/track so `Layer-2 Crowd Collision` (and `Judge-Company Collision`) is proven, not guessed.
+>
+> **Honesty Fallback:** If the environment has no live web access or sponsor docs are private, NEVER fabricate URLs, dates, or issues—stop immediately and ask the user for the primary docs/links, or stamp `[UNVERIFIED — NO LIVE RESEARCH]` (which intentionally fails `research-gate.mjs` so unverified ideation is never disguised as verified).
+
+1. **Wide Primary-Source Dragnet (The LLM Superpower):** Search sponsor changelogs (<90 days verified against today's date), GitHub Issues (`is:issue is:open sort:comments-desc`), Discord/forum complaints (`"workaround"`, `"manually"`, `"broken"`, `"annoying"`, `"impossible"`), and practitioner threads. Verify calendar reality, Step-Zero completeness, and primary receipts before Phase 3:
+   ```bash
+   node scripts/research-gate.mjs --dossier-only --require-step0 --today <YYYY-MM-DD> --file <dossier.md>
+   ```
 2. **180-Second First-Person Wall-Walk (The Human Simulation):** Walk second-by-second through the actor's screen/hands (`Exact second it breaks` -> `What they tried first` -> `Measurable cost` -> `Hated workaround` -> `The "this is insane" trigger`) across all **3 Human Walls**:
    - **Wall 1 (`46.6%` qualitative share / Painkiller & Last-Mile Bridges):** Operational Pain Wall *(someone loses money, rights, or hours)*.
    - **Wall 2 (`31.0%` qualitative share / Premise & Constraint Inversions):** Absurdity Inversion Wall *("Why is everyone doing it this backwards way?!")*.
    - **Wall 3 (`22.4%` qualitative share / Spectacle & Multimodal Play):** Boredom / Dead-Screen Wall *(what makes an exhausted judge sit up or touch it in 5s?)*.
 
-### Phase 3: Orthogonal 3-Channel Synthesis
+### Phase 3: Orthogonal Synthesis (3 In-Room Channels + Channel 4 Wild Domain Jump)
 
-Using the 5 Cerebral Lobes (`Frontal`, `Parietal`, `Temporal`, `Occipital`, `Insula`), Bloemer **Bisociation** (`Sponsor Stack × Unrelated Industrial/Physical Mechanism`), Musk **First Principles**, and **SCAMPER**, synthesize **3 strictly orthogonal candidates**—never 3 tweaks of the same concept:
+Using the 5 Cerebral Lobes (`Frontal`, `Parietal`, `Temporal`, `Occipital`, `Insula`), Bloemer **Bisociation** (`Sponsor Stack × Unrelated Industrial/Physical Mechanism`), Musk **First Principles**, and **SCAMPER**, synthesize **3 strictly orthogonal In-Room candidates** plus **1 Wild Domain Jump (Out-of-Room) candidate**—never tweaks of the same concept:
 
 - **Channel 1 — Proven Big-Company Category Port (`740 / 1,005 = 73.6%` via `--stats`):** Transplant a proven $1B–$100B giant into the frontier (`"Stripe for MCP"`, `"Terraform for Smart Contracts"`, `"Cursor for Surgery"`).
 - **Channel 2 — Brand-New Native Primitive (`151 / 1,005 = 15.0%` via `--stats`):** Build a capability that was physically/cryptographically **impossible 6 months ago** before this sponsor's API/sensor dropped (`ZKP2P`, `BlobScriptions`, `Through Their Eyes`, `CodeFlow Vision Pro`).
-- **Channel 3 — Contrarian Premise Inversion / Anti-Giant Flip (`114 / 1,005 = 11.3%` via `--stats`, heavily represented in Overall Grand Prizes):** Flip the track's consensus rule or a famous company 180° (`GibberLink` voice-to-modem, `Ore` PoW-on-PoS, `Dime Defender` blocking Amazon buy buttons, `Split Finance` Buy Now Pay Never).
+- **Channel 3 — Contrarian Premise Inversion / Anti-Giant Flip (`114 / 1,005 = 11.3%` in outside corpus; `15.0%` in `C10-B`):** Flip the track's consensus rule or a famous company 180° (`GibberLink` voice-to-modem, `Ore` PoW-on-PoS, `Dime Defender` blocking Amazon buy buttons, `Split Finance` Buy Now Pay Never). In `C10-B` mission/practitioner rooms, inversions must be **Access, Friction, or Safety Inversions** (`Envoy Mission`, `Remote Missionary USSD`, `Chatbot Sophia`, `SafeSticker`) — never edgy or cynical stunts.
+- **Channel 4 — Wild Domain Jump (Out-of-Room Capability Transduction):** Leave the hackathon's default ecosystem completely without relying on any pre-listed industry menu (see `references/02-dual-brain-wall-walk-and-scamper.md` §4):
+  1. **Strip the Brand → Isolate the Extreme Property:** Ignore the sponsor's marketing category and isolate the single weirdest physical, economic, or cryptographic edge of the tech (e.g., zero-cost offline execution, trustless state verification, sub-second physical sensing, micro-settlement).
+  2. **Constraint-Driven Divergence Across 3 Blind Axes (Anti-Anchoring):** Never reuse examples from any template. Derive **3 completely unrelated non-tech worlds** freshly from that exact edge — one per abstract axis:
+     - *Axis A:* A high-stakes physical/field environment where that exact constraint currently fails violently.
+     - *Axis B:* An overlooked blue-collar or back-office trade buried in manual verification, paper handoffs, or slow reconciliation.
+     - *Axis C:* An everyday physical-world, civic, biological, or public-space environment nobody in this hackathon room is looking at.
+  3. **Live Discovery Search + 3 Hard Reality Filters (Must pass ALL 3 before entering Phase 4):**
+     - *Load-Bearing Filter:* Why can't a plain database or standard cloud API do this? If the sponsor primitive is decorative in the foreign world, kill the collision immediately.
+     - *Zero-Mock Live Data Filter:* Run a live search to verify a real public API, open telemetry stream, or device sensor (`200 OK` or live capture) you can wire in 48 hours so nothing is faked with mock sliders.
+     - *"Not Doing Too Much" Scope Filter:* Can one tight 15-second working loop ship cleanly without regulatory approval or unavailable hardware?
 
 Consult `references/05-empirical-winner-index.md` or run `node scripts/query-brain.mjs --creativity inversion` to sharpen novelty.
 
 ### Phase 4: Contrastive Smart-Loser Kill Gate
 
-Read `references/04-contrastive-loser-traps-and-habits.md`. Attack every candidate like a hostile judge trying to award it **$0**. Kill or mutate any candidate caught by the **5 Smart-Loser Traps**:
+Read `references/04-contrastive-loser-traps-and-habits.md`. Attack every candidate like a hostile judge trying to award it **$0**. Kill or mutate any candidate caught by the **8 Smart-Loser Traps**:
 
 1. **`Layer-2 Crowd Collision`:** Did the smartest 15–20 teams in this track also land on this exact logical tool in Hour 2? If yes, invert or pivot orthogonally.
 2. **`Cosmetic Sponsor Bolt-On`:** If you swap the sponsor's SDK for Postgres or generic OpenAI in 20 minutes, does the core mechanism survive? If yes, rebuild until the sponsor's unique primitive is **100% load-bearing**.
 3. **`Wrong Room Mismatch`:** Never send a dry ERP table into a `C1` campus expo, and never send pitch fluff into a `C9` blind quant leaderboard.
 4. **`3-Paragraph Setup Tax`:** If understanding why the demo button matters takes > 20 seconds of reading, compress or throw it out.
 5. **`Pure Brake Fatigue (The 50/50 Throttle Law)`:** Never build a hall-monitor blocker alone. If building a shield or gate, it is FORBIDDEN to show only red refusal screens. Exactly 50% of your demonstration must show the autonomous high-speed green path (auto-merging to production, instant settlement, zero-click release) that is only possible because the brake is guarding the rails (`Formula 1 Law`).
+6. **`Judge-Company Collision`:** Did you accidentally pitch an inferior copy of a named judge's own commercial company or product? Audit every judge bio in Phase 1–2 and pivot orthogonally.
+7. **`Trust & Vocation Violation` (`C10` / `C10-B` Silent Veto):** In practitioner rooms (faith, nonprofit, healthcare, edtech), kill any flow that replaces the human vocation (`90%` pastor rejection), generates ungrounded Scripture/legal/clinical citations, leaks PII / skips server-side RBAC/RLS (`CVE-2025-48757`), demands `>$20/mo` TCO or ChMS migration, or adopts an edgy "disruptor" tone.
+8. **`Meta-Hackathon Gimmick` (`B3`/`C7` Over-Bias in Product Rooms):** Do NOT fix a `// TODO` stub on the organizers' temporary hackathon website or build a compiler/attack demo nobody will open next Monday inside a `C3`/`C5` product adoption hackathon. Scope `B3`/`C7` strictly to `<90d` SDK launches (`C2`) and benchmark arenas (`C7`).
 
 ### Phase 5: Birth Framing Engineering & Code Entrypoint
 
-Read `references/03-framing-engineering-and-hooks.md`. Select the winning Birth Framing Formula (`F1`–`F7`) matched to your Condition (`C1`–`C11`) and lock **4 concrete artifacts**:
+Read `references/03-framing-engineering-and-hooks.md`. Select the winning Birth Framing Formula (`F1`–`F7`) matched to your Condition (`C1`–`C11` / `C10-B`) and lock **4 concrete artifacts**:
 
 1. **The 4-Line Birth Frame:**
    - **Line 1 — 5-Word Broca Hook** (`F1` Giant Compression or `F2` Polarity Flip)
    - **Line 2 — Villain / Casualty / Dare Opener** (`F3`, `F4`, `F5`, or `F7` — <= 25 words)
-   - **Line 3 — Load-Bearing Mechanism** (2 plain sentences explaining *how* it works and why it needs the sponsor)
-   - **Line 4 — 10-Second Code Trigger** (`/judge`, `/rob`, differential A/B lab, indirect show-don't-tell, or physical prop)
-2. **Peer Proof Habit Selection:** Pick the 2–3 highest-leverage habits from `references/04-contrastive-loser-traps-and-habits.md` (`JUDGES.md` zero-wallet ingress, `/rob` honeypot, Honesty Table, Supreme Boundary `uiOnly`, DevEx bug log).
-3. **Deterministic Slop Verification:** Validate every candidate's Birth Frame using the offline linter (must exit `code === 0`):
+   - **Line 3 — Load-Bearing Mechanism** (2 plain sentences explaining *how* it works and why it needs the sponsor or bridged rail)
+   - **Line 4 — 10-Second Code Trigger** (`/judge`, `/rob`, differential A/B lab, indirect show-don't-tell, or physical prop; in `C10-B` async 3–5 min showcases, show working UI within the **first 10 seconds** backed by realistic synthetic data, zero-signup try-it mode, and a 1-click Admin/Member Role Switcher)
+2. **Peer Proof Habit Selection:** Pick the 2–3 highest-leverage habits from `references/04-contrastive-loser-traps-and-habits.md` (`JUDGES.md` zero-wallet ingress + Role Switcher, `/rob` honeypot, Honesty Table, Supreme Boundary `uiOnly`, DevEx bug log, Second-Pass `AUDIT.md`).
+3. **Deterministic Verification (Research Gate + Plain-English Slop, Tagline & Hero Linter):** Before outputting candidates to the user, validate primary-research grounding, calendar/Step-Zero reality, plain-English readability, AND submission card clarity (`frame-lint.mjs` blocks **AF3 empty AI hype** (`-2.5 pp`), **AF6 Technical Jargon Walls**, and **AF7** `--tagline` `> 35`-word walls (`-1.3 pp`) while welcoming crisp 11–25 word 1–2 sentence descriptions with a concrete metric (`+6.2 pp`) and optional `--hero` `<= 12`-word H1 headlines; all checks must exit `code === 0`):
 
 ```bash
+node scripts/research-gate.mjs --require-step0 --today <YYYY-MM-DD> --file <advisory-report.md>
 node scripts/frame-lint.mjs --text "<Candidate 4-Line Birth Frame>"
+node scripts/frame-lint.mjs --tagline --text "<11-to-25-word 1-2 sentence Submission Card Tagline>"
+node scripts/frame-lint.mjs --hero --text "<Optional <=12-word Landing Page H1 Headline>"
 ```
 
-### Phase 6: Dual-Score Report & Human Taste Selection
+### Phase 6: Dual-Score Report, Hostile Pre-Mortem & Human Taste Selection
 
-Present the final advisory cleanly using the template below. Never average the two scores (10/10 engineering/framing cannot rescue an Hour-1 clone, and 10/10 concept loses behind a 3-paragraph setup wall). End by handing the **Insula Taste Call** to the user so they pick or fuse their favorite before writing a line of code.
+Present the final advisory cleanly using the template below. Never average the two scores (10/10 engineering/framing cannot rescue an Hour-1 clone, and 10/10 concept loses behind a 3-paragraph setup wall). **Anti-Sycophancy & Auto-Disqualify Cap:** Never claim *"zero peers"* or assign `>= 8/10` without writing a 3-point `How This Loses on Sunday` pre-mortem, and **cap any candidate missing a Step-Zero requirement (e.g., wrong chain network, missing live backend, missed roll call) at `<= 3/10`**. End by handing the **Insula Taste Call** to the user.
 
 ```markdown
 # The King's Advicer: <Hackathon Name>
 
-**Recommended Track / Stack (`Phase 0`):** `<1 Main Track + 2–3 Orthogonal Layers (Ingress -> Compute -> Settlement)>`
-**Room Diagnosis:** `<Condition C1–C11>` · **Sponsor Payoff:** `<B1–B6>` · **Judge Lens:** `<J1–J4>`
-**Primary Evidence Checked:** <Sponsor changelog, maintainer issues, or user concept reviewed>
+**Recommended Track / Stack (`Phase 0`):** `<1 Main Track + 2–3 Orthogonal Layers, OR explicit low-crowd Bounty EV pick>`
+**Room Diagnosis:** `<Condition C1–C11 / C10-B / C11-B>` · **Sponsor Payoff:** `<B1–B6>` · **Judge Lens:** `<J1–J4>`
+
+## Step Zero: Mandatory Eligibility & Cutoff
+- **Target Network / Environment:** `<exact Mainnet / Testnet / Web / Simulator requirement>`
+- **Hard Cutoff (`UTC`):** `<YYYY-MM-DD HH:MM UTC>`
+- **Mandatory Deliverables & Rules:** `<live working POST URL, template, roll call, demo video cap>`
+
+## Primary Research Receipts (Phase 2 Verified)
+| ID | Source Type | Primary URL / Issue | Date / Ver | Verified Finding |
+| :--- | :--- | :--- | :--- | :--- |
+| **[R1]** | `CHANGELOG` | `<deep URL>` | `<YYYY-MM-DD / vX.Y>` | `<concrete capability or limit>` |
+| **[R2]** | `GITHUB_ISSUE` | `<deep URL>` | `<YYYY-MM-DD / #num>` | `<concrete user/dev wound + metric>` |
+| **[R3]** | `CROWD_CHECK` | `<deep URL>` | `<YYYY-MM>` | `<what prior/current teams already built>` |
 
 ## Candidate 1: <Project Concept Name> *(Channel: Category Port / Brand-New Native / Contrarian Inversion)*
-- **Idea & Condition Fit:** `X/10` · **Framing & Judge Conversion:** `Y/10`
+- **Idea & Condition Fit:** `X/10` · **Framing & Judge Conversion:** `Y/10` *(capped <= 3/10 if any Step-Zero requirement is missing)*
+- **Grounded In:** `[R1]`, `[R2]` *(which verified receipt(s) birthed or inverted this concept)*
+- **Revenue / Business Wedge (`C3`/`C5` required):** Who pays, why outside liquidity/users arrive, or why free infra is explicitly scoped.
 - **4-Line Birth Frame:**
   1. *Hook:* ...
   2. *Wall / Opener (`Wall 1|2|3` + `F1–F7`):* ...
   3. *Load-Bearing Mechanism:* ...
   4. *10-Second Code Trigger (`eng_frame_*`):* ...
-- **Smart-Loser Survival Check:** Why this dodges `Layer-2 Crowd Collision` and `Cosmetic Sponsor Bolt-On`.
+- **Smart-Loser Survival Check:** Why this dodges `Layer-2 Crowd Collision`, `Meta-Hackathon Gimmick`, and `Cosmetic Sponsor Bolt-On`.
+- **How This Loses on Sunday (3-Point Hostile Pre-Mortem):** (1) Eligibility/network trap, (2) Real post-hackathon utility risk, (3) Stronger rival archetype.
 - **Recommended Proof Habits:** e.g. `/judge` zero-wallet route + Radical Honesty table + DevEx log.
 - **Empirical Precedents (Graph):** `[ID] Winner` (why it matches this room).
 
-*(Repeat for Candidates 2 and 3 across orthogonal channels — or full diagnostic + pivot plan in Audit Mode)*
+*(Repeat for Candidates 2 and 3 across orthogonal In-Room channels, plus Candidate 4 via Channel 4: Wild Domain Jump — or full diagnostic + pivot plan in Audit Mode)*
+
+## Head-to-Head Showdown: Best In-Room vs. Wild Domain Jump
+| Criterion | Best In-Room (`Ch. 1–3`) | Wild Domain Jump (`Ch. 4`) | Edge |
+| :--- | :--- | :--- | :--- |
+| **Condition & Judge Fit (`C1`–`C11`, `J1`–`J4`)** | `<fit note>` | `<fit note>` | `<Winner>` |
+| **Crowd Immunity** | `<expected overlap>` | `<expected overlap>` | `<Winner>` |
+| **Sponsor Load-Bearing** | `<why sponsor is mandatory>` | `<why Postgres/AWS fails>` | `<Winner>` |
+| **48h Zero-Mock Shippability** | `<live data/build risk>` | `<public API/sensor + scope>` | `<Winner>` |
+| **Dual Score (`Idea / Framing`)** | `X/10 · Y/10` | `X/10 · Y/10` | `<Winner>` |
+
+- **Room Verdict:** `<Explicit recommendation on whether Best In-Room or Wild Domain Jump wins THIS specific hackathon room and why — never defaulting blindly to safe-in-room or wild-for-wild's-sake.>`
 
 ## Your Taste Call
-Which of these three directions triggers your **Insula gut instinct** (excitement, surprise, or *"why doesn't this exist yet"*), or which constraint should we press harder before starting build architecture?
+Which direction triggers your **Insula gut instinct** (excitement, surprise, or *"why doesn't this exist yet"*) — the recommended room winner or the rival challenger — or which constraint should we press harder before starting build architecture?
 ```
 
 ---
@@ -142,7 +197,16 @@ Which of these three directions triggers your **Insula gut instinct** (excitemen
 
 `the-kings-advicer` is the **Pre-Code Brain** (Track Selection `Phase 0`, Condition Routing `C1`–`C11`, Dual-Brain Wall-Walk, Smart-Loser Gate, and `F1`–`F7` Birth Framing). Once the user locks their **Taste Call**, hand the winning 4-Line Birth Frame directly into **King's Court Execution** (`AGENTS.md` Sections 4–8):
 
-1. **Zero-Mock Mandate (`exit code === 0`):** Every mechanism ships with deterministic runnable verification tests (`npm test` / `node test.js`), zero fake arrays, and zero dead handlers.
-2. **Supreme Architectural Boundary:** AI parses unstructured inputs/signals; deterministic code owns scheduling arithmetic, financial ledgers, cryptographic state transitions, and refusal gates (`uiOnly: true` where human sign-off is mandatory).
-3. **15-Second Sensory / Split-Screen Win + Zero-Cold-Start Fallback:** Pre-seed realistic local fixtures under a zero-login `/judge` route so an evaluator triggers the contrast live in under 10 seconds even offline.
+1. **Conditional Execution Workflow (`01-conditional-routing-matrix.md` Section 4 & `node scripts/query-brain.mjs --workflow <C1–C11>`):**
+   - **Build-Order Split:** Build the riskiest core engine/contract/AI loop first (`Minutes 20–90`) for Protocol, Infra, and Heavy-AI rooms; fork Next.js + `shadcn`/template first (`Minute 1`) only for Consumer/Mini-App UX rooms.
+   - **Core V1 First, Bounties Second:** In multi-sponsor sprints (`C2`), prove Core V1 end-to-end before bolting on secondary sponsor tracks.
+   - **Duration Freeze Split:** In `36h` sprints reserve `>= 15%` for demo survival & packaging; in multi-week sprints (`C3`/`C5`/`C10`), freeze code early for beta/judge runs.
+2. **Universal Sprint Necessities (`AGENTS.md` §4.4):**
+   - **Commit #1 Guardrail + Phase-0 Risk Spikes & Cut Order:** Pin live SDK docs/constraints inside `AGENTS.md`/`CLAUDE.md` in Hour 1, prove the 1–2 existential risks first (`Phase 0`), and declare an explicit **"Cut Order If Behind"** (`docs/PLAN.md`) before building features.
+   - **2-Hour Amputation & Provider Hot-Swap:** Drop or swap stalled non-core stacks (`run_fast.sh`/`git revert`) within 2 hours; never add scope mid-pivot.
+   - **Disk-Cached `<10ms` Demo Fixtures:** Cache heavy model/API outputs on disk so live demos run instantaneously even offline.
+   - **Final 20% = Survival & AI-Judge Hygiene:** Zero new features in the endgame; film early as live QA and ship a crisp low-token `README.md`.
+   - **Pre-Submission Second-Pass Staff-Engineer Audit (`AUDIT.md`):** Run an adversarial audit covering Security (`S`), State/Settlement edge bugs (`B`), and Media/Submission compliance (`M`), adding a failing-on-old-code regression test per finding before freezing.
+   - **Executable Pre-Submit Kill-Switch (`scripts/submit-audit.mjs`):** Before submitting on DoraHacks/Devfolio/Devpost, run `node scripts/submit-audit.mjs` against your live deployed URL (`--demo-url` + `--probe-post` routes), public GitHub repo (`--github-url` + `--repo-dir`), video URL (`--video-url`), selected bounties (`--bounties`), and live hackathon URL (`--hackathon-url`). It programmatically verifies Triple Proof, catches `404`/`5xx`/`401` static-JSON fakeouts or Vercel auth walls, blocks `<= 2` commit dumps (`8.1x` loser signature), scans non-code rulebook traps (Mainnet, Roll Call/Telegram/Discord, Wallet/SDK, Deck Template, Commit Freeze, Single-Track Ban), and lints submission copy — must exit `code === 0`.
+3. **Zero-Mock Mandate (`exit code === 0`) & Supreme Architectural Boundary:** Every mechanism ships with deterministic runnable verification tests (`npm test` / `node test.js`), AI parses unstructured inputs while deterministic code owns math/ledgers/refusal gates (`uiOnly: true` where human sign-off is mandatory), and evaluators trigger a **15-second sensory contrast** under a zero-login `/judge` route.
 4. **Boutique Studio UI & Submission Integrity:** High-density typography, 5-second Hero README, semantic atomic git commits, and deterministic `check:words` / `verify` / `evidence` scripts matching your `frame-lint.mjs` wording.
