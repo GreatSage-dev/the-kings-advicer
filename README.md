@@ -2,7 +2,7 @@
 
 **A pre-build advisor and pre-submit checker that forces your AI coding agent to verify real problems, kill weak hackathon ideas before you write code, and audit your live deployment before you click submit.**
 
-Backed by an offline dataset of **3,867 verified hackathon winners** (`1,005` outside + `302` community/meme + `60` vertical practitioner + `2,500` DoraHacks/Devfolio winners), compared against **22,816 paired non-winners** across **570 hackathons**, **156 DoraHacks rulebooks**, **400 live demo probes**, **22 + 120 GitHub repos**, and a **1,281-node knowledge graph** (`7,482 edges`).
+Backed by an offline dataset of **3,867 verified hackathon winners** (`1,005` outside + `302` community/meme + `60` vertical practitioner + `2,500` paired DoraHacks/Devfolio winners with within-hackathon loser contrast), compared against **22,816 paired non-winners** across **570 hackathons**, **156 DoraHacks rulebooks**, **400 live demo probes**, **22 + 120 GitHub repos**, and a **3,843-node knowledge graph** (`20,285 edges`).
 
 ---
 
@@ -36,9 +36,9 @@ the-kings-advicer/
 │   ├── outside_winners_1005.json               # 1,005 unique external hackathon winners
 │   ├── community_meme_winners_302.json         # 302 unique C11-B community/meme winners
 │   ├── vertical_practitioner_60.json           # 60 unique C10-B faith/civic/no-code winners
-│   ├── ecosystem_winners_2500.json             # 2,500 live-API verified DoraHacks & Devfolio winners
+│   ├── ecosystem_winners_2500.json             # 2,500 enriched DoraHacks & Devfolio winners with paired loser contrast
 │   ├── workflow_forensics_22.json              # 22 GitHub commit-trail audited winners
-│   └── graph.json                              # 1,281-node / 7,482-edge Graphify knowledge graph
+│   └── graph.json                              # 3,843-node / 20,285-edge Graphify knowledge graph
 ├── references/
 │   ├── 01-conditional-routing-matrix.md        # Conditions C1-C11, Benefits B1-B6, Judges J1-J4
 │   ├── 02-dual-brain-wall-walk-and-scamper.md  # 3 Walls, 180s Wall-Walk, 5 Lobes, SCAMPER & Domain Jump
@@ -60,7 +60,7 @@ the-kings-advicer/
 Query the bundled knowledge graph directly from any terminal (`Node.js >= 18`):
 
 ```bash
-# Inspect graph stats across all 3,867 combined unique winners + 1,281 nodes
+# Inspect graph stats across all 3,867 combined unique winners + 3,843 nodes
 node scripts/query-brain.mjs --stats
 
 # Analyze & stack tracks with optional [subs=N, prize=$X, slots=K] EV calculations while flagging unknown/bait tracks

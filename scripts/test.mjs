@@ -127,6 +127,10 @@ await check("Zero synthetic duplicate dataset exists and raw_idea entries across
   assert.ok(ecosystem.every((w) => /^https:\/\//.test(w.source_url || "")), "Every ecosystem winner must have an https:// source_url");
   assert.equal(ecosystem.filter((w) => w.platform === "dorahacks").length, 930);
   assert.equal(ecosystem.filter((w) => w.platform === "devfolio").length, 1570);
+  assert.ok(
+    ecosystem.every((w) => w.why_it_won && w.smart_loser_contrast && w.wall && w.creativity_node),
+    "Every enriched ecosystem winner must include why_it_won, smart_loser_contrast, wall, and creativity_node"
+  );
   const all = [...outside, ...community, ...vertical, ...ecosystem];
   assert.ok(
     all.every((w) => !/_\d+$/.test((w.project || "").trim())),
@@ -149,10 +153,10 @@ check("Bundled workflow_forensics_22.json has 22 unique GitHub-audited winners w
   assert.equal(repos.size, 22, "Expected 22 unique GitHub repository URLs");
 });
 
-check("Bundled graph.json has 1,281 nodes, 7,482 links, and zero dangling endpoints", () => {
+check("Bundled graph.json has 3,843 nodes, 20,285 links, and zero dangling endpoints", () => {
   const graph = JSON.parse(fs.readFileSync(path.join(ROOT, "data/graph.json"), "utf8"));
-  assert.equal(graph.nodes.length, 1281);
-  assert.equal(graph.links.length, 7482);
+  assert.equal(graph.nodes.length, 3843);
+  assert.equal(graph.links.length, 20285);
   const ids = new Set(graph.nodes.map((n) => n.id));
   for (const e of graph.links) {
     assert.ok(ids.has(e.source), `Dangling source ${e.source}`);
@@ -199,7 +203,7 @@ check("query-brain.mjs runs --stats, --tracks, --condition, --framing, and --nei
   assert.equal(stats.total_ecosystem_winners, 2500);
   assert.equal(stats.total_combined_winners, 3867);
   assert.equal(stats.total_workflow_forensics_repos, 22);
-  assert.equal(stats.graph_nodes, 1281);
+  assert.equal(stats.graph_nodes, 3843);
 
   const wfAllRes = runQ(["--workflow", "--json"]);
   assert.equal(wfAllRes.status, 0, wfAllRes.stderr);
@@ -285,12 +289,12 @@ check("query-brain.mjs runs --stats, --tracks, --condition, --framing, and --nei
   const c10bRes = runQ(["--condition", "C10B", "--json", "--limit", "5"]);
   assert.equal(c10bRes.status, 0, c10bRes.stderr);
   const c10bJson = JSON.parse(c10bRes.stdout);
-  assert.equal(c10bJson.total_matched, 60, "Expected exactly 60 C10B vertical practitioner winners");
+  assert.equal(c10bJson.total_matched, 155, "Expected 155 C10B vertical practitioner winners (60 curated + 95 ecosystem)");
 
   const c11bRes = runQ(["--condition", "C11B", "--json", "--limit", "5"]);
   assert.equal(c11bRes.status, 0, c11bRes.stderr);
   const c11bJson = JSON.parse(c11bRes.stdout);
-  assert.equal(c11bJson.total_matched, 302, "Expected exactly 302 C11B community winners");
+  assert.equal(c11bJson.total_matched, 315, "Expected 315 C11B community winners (302 curated + 13 ecosystem)");
 
   const graphRes = runQ(["--neighbors", "frame_f1_giant_compression", "--json", "--limit", "5"]);
   assert.equal(graphRes.status, 0, graphRes.stderr);

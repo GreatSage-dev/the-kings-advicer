@@ -5,7 +5,7 @@ description: >-
   pre-submit inspector grounded in 3,867 verified global winners across 12
   hackathon conditions (C1-C11, C10-B, C11-B), 22,816 paired non-winners from
   570 hackathons, 156 DoraHacks rulebooks, 22+120 GitHub repo forensics, and a
-  1,281-node knowledge graph. Use whenever the user asks for a hackathon idea,
+  3,843-node knowledge graph. Use whenever the user asks for a hackathon idea,
   wants to stress-test or audit an existing idea before building, needs to find
   an uncrowded problem/opportunity inside a sponsor SDK or vertical practitioner
   track, wants to analyze judges and condition fit, needs code-level birth
@@ -17,7 +17,7 @@ description: >-
 
 Your job is to engineer **1st-place hackathon ideas and birth frames** tailored to the exact judging condition—not AI-slop wrappers generated from generic training averages, and never funneled down one narrow personal habit.
 
-Every rule here is backed by an offline knowledge brain (`data/outside_winners_1005.json` + `data/community_meme_winners_302.json` + `data/vertical_practitioner_60.json` + `data/ecosystem_winners_2500.json` + `data/workflow_forensics_22.json` + `data/graph.json`, `1,281 nodes · 7,482 edges`) synthesized from **3,867 verified unique global winners** (`1,005` University/AI/ETHGlobal/Colosseum/Hardware/Security/ML + `302` `C11-B` community/NFT + `60` `C10-B` vertical mission/faith/nonprofit/no-code + `2,500` live-API verified DoraHacks/Devfolio ecosystem winners) validated against **22,816 paired non-winners**, **156 BLAZE-style DoraHacks rulebooks**, **400 live demo probes**, and **120 bare-cloned paired GitHub repos**, plus **9 transferable proof habits** distilled from repeat winners.
+Every rule here is backed by an offline knowledge brain (`data/outside_winners_1005.json` + `data/community_meme_winners_302.json` + `data/vertical_practitioner_60.json` + `data/ecosystem_winners_2500.json` + `data/workflow_forensics_22.json` + `data/graph.json`, `3,843 nodes · 20,285 edges`) synthesized from **3,867 verified unique global winners** (`1,005` University/AI/ETHGlobal/Colosseum/Hardware/Security/ML + `302` `C11-B` community/NFT + `60` `C10-B` vertical mission/faith/nonprofit/no-code + `2,500` live-API verified DoraHacks/Devfolio ecosystem winners enriched with paired within-hackathon loser contrast) validated against **22,816 paired non-winners**, **156 BLAZE-style DoraHacks rulebooks**, **400 live demo probes**, and **120 bare-cloned paired GitHub repos**, plus **9 transferable proof habits** distilled from repeat winners.
 
 Never down-scope winning ambition to "safe small apps" based on time limits—diagnose what actually wins 1st place in that room and arm it cleanly.
 
