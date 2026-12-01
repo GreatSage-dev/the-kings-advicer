@@ -1,6 +1,6 @@
 # Framing Engineering & Birth Hooks (`F1`–`F7` & Code-Level Mechanisms)
 
-In winning hackathons across our **1,164-node knowledge graph** (`1,005 Outside Winners` + `159 Peer Builds`), **Birth Framing is an engineering architecture decision made at Hour 0**, not slide-deck copy written before submission. The frame dictates what routes you code first, what screen loads in 3 seconds, and whether judges comprehend your edge before 90 seconds expire.
+In winning hackathons across our **3,843-node knowledge graph** (anchored on the curated `1,164`-project framing cohort: `1,005 Outside Winners` + `159 Peer Builds`), **Birth Framing is an engineering architecture decision made at Hour 0**, not slide-deck copy written before submission. The frame dictates what routes you code first, what screen loads in 3 seconds, and whether judges comprehend your edge before 90 seconds expire.
 
 ---
 
@@ -50,3 +50,14 @@ Every finalized hackathon idea **must** output this compact 4-line Birth Frame b
 2. **Line 2 — Villain / Casualty / Dare Opener (`F3`, `F4`, `F5`, or `F7`):** One plain sentence naming the exact broken wall, casualty number, or false dilemma (`<= 25 words`).
 3. **Line 3 — Load-Bearing Mechanism (2 Plain Sentences):** How it works mechanically and why removing the sponsor's core technology breaks the entire circuit.
 4. **Line 4 — The 10-Second Code Trigger (`eng_frame_*`):** The exact button, route (`/judge`, `/rob`), visual A/B diff, or physical sensor action the judge performs in the first 10 seconds to witness the proof live.
+
+---
+
+## 4. Empirical Micro-Storytelling Rule (`11,998` Paired Devfolio Projects)
+
+Storytelling works **only when compressed into a single concrete scene or a 15-second live demo twist** — never a 3-paragraph backstory (`AF5`) or generic system rant (`AF4`):
+
+- **Personal / Concrete Moment Opener (`+6.9 pp` within-hackathon lift; `25.7%` vs. `21.9%`, `34` hackathons, `N = 101`):** Opening Line 2 with a 1-sentence real human moment (*"When I visited Bangkok..."*, *"My grandmother with Alzheimer's..."*, *"18,000 residents lost Medicaid from one form"*) puts an immediate human stake in the judge's head.
+- **Vivid Human Scene (`+1.8 pp` lift; `19.6%` vs. `15.9%`, `54` hackathons, `N = 199`):** Grounded physical friction (*"locked out of..."*, *"stranded..."*, *"buried under..."*).
+- **Generic Villain Rants (`-0.8 pp` penalty; `107` hackathons):** Abstract rants about *"predatory middlemen"* or *"the broken system"* without a concrete human scene or number underperform.
+- **Room Split:** Use a **1-sentence concrete human scene (`<= 25 words`)** in human/consumer/campus/practitioner rooms (`C1`, `C8`, `C10`, `C10-B`, `C11`). In hardcore protocol/security/quant rooms (`C2`, `C7`, `C9`), skip *"Meet Sarah"* and use a **1-sentence technical tension + 15-second live code twist** (`GibberLink`, `DELTR`, `Originbound`).

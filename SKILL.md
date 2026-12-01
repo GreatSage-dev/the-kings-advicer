@@ -126,7 +126,7 @@ Read `references/03-framing-engineering-and-hooks.md`. Select the winning Birth 
 
 1. **The 4-Line Birth Frame:**
    - **Line 1 — 5-Word Broca Hook** (`F1` Giant Compression or `F2` Polarity Flip)
-   - **Line 2 — Villain / Casualty / Dare Opener** (`F3`, `F4`, `F5`, or `F7` — <= 25 words)
+   - **Line 2 — Micro-Story / Casualty / Dare Opener** (`F3`, `F4`, `F5`, or `F7` — <= 25 words; use a 1-sentence concrete human moment [`+6.9 pp`] in `C1`/`C8`/`C10`/`C10-B`/`C11` or a 1-sentence technical tension in `C2`/`C7`/`C9` — never generic villain rants [`-0.8 pp`] or 3-paragraph backstory)
    - **Line 3 — Load-Bearing Mechanism** (2 plain sentences explaining *how* it works and why it needs the sponsor or bridged rail)
    - **Line 4 — 10-Second Code Trigger** (`/judge`, `/rob`, differential A/B lab, indirect show-don't-tell, or physical prop; in `C10-B` async 3–5 min showcases, show working UI within the **first 10 seconds** backed by realistic synthetic data, zero-signup try-it mode, and a 1-click Admin/Member Role Switcher)
 2. **Peer Proof Habit Selection:** Pick the 2–3 highest-leverage habits from `references/04-contrastive-loser-traps-and-habits.md` (`JUDGES.md` zero-wallet ingress + Role Switcher, `/rob` honeypot, Honesty Table, Supreme Boundary `uiOnly`, DevEx bug log, Second-Pass `AUDIT.md`).
