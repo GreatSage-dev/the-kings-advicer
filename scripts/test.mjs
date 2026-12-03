@@ -153,10 +153,10 @@ check("Bundled workflow_forensics_22.json has 22 unique GitHub-audited winners w
   assert.equal(repos.size, 22, "Expected 22 unique GitHub repository URLs");
 });
 
-check("Bundled graph.json has 3,843 nodes, 20,285 links, and zero dangling endpoints", () => {
+check("Bundled graph.json has 3,847 nodes, 20,301 links, zero dangling endpoints, and conditional craft activation", () => {
   const graph = JSON.parse(fs.readFileSync(path.join(ROOT, "data/graph.json"), "utf8"));
-  assert.equal(graph.nodes.length, 3843);
-  assert.equal(graph.links.length, 20285);
+  assert.equal(graph.nodes.length, 3847);
+  assert.equal(graph.links.length, 20301);
   const ids = new Set(graph.nodes.map((n) => n.id));
   for (const e of graph.links) {
     assert.ok(ids.has(e.source), `Dangling source ${e.source}`);
@@ -203,7 +203,16 @@ check("query-brain.mjs runs --stats, --tracks, --condition, --framing, and --nei
   assert.equal(stats.total_ecosystem_winners, 2500);
   assert.equal(stats.total_combined_winners, 3867);
   assert.equal(stats.total_workflow_forensics_repos, 22);
-  assert.equal(stats.graph_nodes, 3843);
+  assert.equal(stats.graph_nodes, 3847);
+
+  // Conditional craft patterns surface ONLY for matched conditions (C2 gets all 4; C9 & C11-B get 0)
+  const c2Nb = JSON.parse(runQ(["--neighbors", "cond_c2_day_zero_primitive", "--limit", "10", "--json"]).stdout);
+  const c2Pats = c2Nb.sample_neighbors.filter((n) => n.relation === "elevates_condition").map((n) => n.id);
+  assert.equal(c2Pats.length, 4, `Expected 4 conditional craft patterns on C2, got ${c2Pats.length}`);
+  const c9Nb = JSON.parse(runQ(["--neighbors", "cond_c9_ml_leaderboard", "--limit", "10", "--json"]).stdout);
+  assert.equal(c9Nb.sample_neighbors.filter((n) => n.relation === "elevates_condition").length, 0, "C9 should not activate non-quant craft patterns");
+  const c11bNb = JSON.parse(runQ(["--neighbors", "cond_c11b_community_meme_sprint", "--limit", "10", "--json"]).stdout);
+  assert.equal(c11bNb.sample_neighbors.filter((n) => n.relation === "elevates_condition").length, 0, "C11-B should not activate B2B/protocol craft patterns");
 
   const wfAllRes = runQ(["--workflow", "--json"]);
   assert.equal(wfAllRes.status, 0, wfAllRes.stderr);
