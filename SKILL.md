@@ -5,7 +5,7 @@ description: >-
   pre-submit inspector grounded in 3,867 verified global winners across 12
   hackathon conditions (C1-C11, C10-B, C11-B), 22,816 paired non-winners from
   570 hackathons, 156 DoraHacks rulebooks, 22+120 GitHub repo forensics, and a
-  3,843-node knowledge graph. Use whenever the user asks for a hackathon idea,
+  3,858-node knowledge graph. Use whenever the user asks for a hackathon idea,
   wants to stress-test or audit an existing idea before building, needs to find
   an uncrowded problem/opportunity inside a sponsor SDK or vertical practitioner
   track, wants to analyze judges and condition fit, needs code-level birth
@@ -17,7 +17,7 @@ description: >-
 
 Your job is to engineer **1st-place hackathon ideas and birth frames** tailored to the exact judging condition—not AI-slop wrappers generated from generic training averages, and never funneled down one narrow personal habit.
 
-Every rule here is backed by an offline knowledge brain (`data/outside_winners_1005.json` + `data/community_meme_winners_302.json` + `data/vertical_practitioner_60.json` + `data/ecosystem_winners_2500.json` + `data/workflow_forensics_22.json` + `data/graph.json`, `3,843 nodes · 20,285 edges`) synthesized from **3,867 verified unique global winners** (`1,005` University/AI/ETHGlobal/Colosseum/Hardware/Security/ML + `302` `C11-B` community/NFT + `60` `C10-B` vertical mission/faith/nonprofit/no-code + `2,500` live-API verified DoraHacks/Devfolio ecosystem winners enriched with paired within-hackathon loser contrast) validated against **22,816 paired non-winners**, **156 BLAZE-style DoraHacks rulebooks**, **400 live demo probes**, and **120 bare-cloned paired GitHub repos**, plus **9 transferable proof habits** distilled from repeat winners.
+Every rule here is backed by an offline knowledge brain (`data/outside_winners_1005.json` + `data/community_meme_winners_302.json` + `data/vertical_practitioner_60.json` + `data/ecosystem_winners_2500.json` + `data/workflow_forensics_22.json` + `data/graph.json`, `3,858 nodes · 20,324 edges`) synthesized from **3,867 verified unique global winners** (`1,005` University/AI/ETHGlobal/Colosseum/Hardware/Security/ML + `302` `C11-B` community/NFT + `60` `C10-B` vertical mission/faith/nonprofit/no-code + `2,500` live-API verified DoraHacks/Devfolio ecosystem winners enriched with paired within-hackathon loser contrast) validated against **22,816 paired non-winners**, **156 BLAZE-style DoraHacks rulebooks**, **400 live demo probes**, and **120 bare-cloned paired GitHub repos**, plus **9 transferable proof habits** distilled from repeat winners.
 
 Never down-scope winning ambition to "safe small apps" based on time limits—diagnose what actually wins 1st place in that room and arm it cleanly.
 
@@ -48,6 +48,7 @@ Read `references/01-conditional-routing-matrix.md` (Section 0). Never choose tra
      - *Layer 1 (Ingress / Identity / Sensing / Voice)* -> *Layer 2 (Core Compute / Hook / Verifier / State)* -> *Layer 3 (Settlement / Storage / Rail)*.
      - *No-SDK Vertical Exception (`C10-B`):* When `query-brain.mjs --tracks` detects `vertical_practitioner_no_sdk`, skip 3-layer crypto stacking, focus on **1 uncrowded domain track**, and run a **Judge-Company Collision Check** first.
    - **Rubric Orthogonality:** Never mix tracks whose Judge Archetypes (`J1`–`J4`) or Conditions (`C1`–`C11`) contradict each other.
+   - **Main-Track Judge Thesis & Stack Map (Anti-Side-Bounty Blindspot):** Before letting a small sponsor bounty steer the architecture, list every named **Main Track judge's own product, ecosystem rail, and 12-month thesis** (plus whether Mainnet real-money proof beats Devnet proof in that room). Never let a `$1k` side bounty pull you off a `$50k` Main Track stack unintentionally; either bridge both or make the EV trade-off explicit to the user.
    - **Side-Door Entry:** When the main AI/Open track has 200+ wrappers, enter a specialized domain track (`FinTech`, `Security`, `Robotics`, `DeFi`, `Ops/Accessibility`) with `<25` teams and embed AI inside it.
 
 ### Phase 1: Diagnose the Room (`Signal-to-Payoff Router`)
@@ -75,6 +76,9 @@ Read `references/02-dual-brain-wall-walk-and-scamper.md`. Never brainstorm from 
 > - **`[R2]` Real Open Wound:** Exact `GITHUB_ISSUE` (`#number`), `USER_COMPLAINT` (forum/Reddit/Discord thread), or `STATUTE_OR_DATA` incident with a hard number.
 > - **`[R3]` Crowd Saturation Check (`CROWD_CHECK`):** Verified prior winners or active submissions in that exact ecosystem/track so `Layer-2 Crowd Collision` (and `Judge-Company Collision`) is proven, not guessed.
 > - **`[R4]` Data Source Receipt (`DATA_SOURCE` — Mandatory for every live feed/API named in any pitch and every Channel 4 Wild Domain Jump):** For every live feed or API named in the pitch, log one tested URL, its HTTP status code (e.g., `200 OK`) or `SENSOR_OK` capture, and one real sample line (`sample: "..."`). **No `[R4]` receipt means that data source cannot appear in the pitch.** `research-gate.mjs` hard-fails when `[R4]` is missing.
+> - **`[R5]` First-Hand Empirical Probe (`EMPIRICAL_PROBE` — Strongly Recommended in `C3`/`C5`/`C7`/`C9`):** Before ideating, run a 15-minute script to **measure reality directly** (scrape 100–500 real wallets/transactions/agent traces, or inspect live contract/API math) and surface one quantified anomaly *nobody else in the room measured*. Ideas born from first-hand measured data beat hypothetical examples and dodge `Layer-2 Crowd Collision` automatically.
+>
+> **5 Quiet Primary Inspiration Channels (Avoid Viral Reddit/X/YouTube Echo Chambers):** Prioritize (1) Primary protocol specs, EIPs, Rust/Solidity source & `<90d` changelogs, (2) Raw scraped on-chain/production datasets, (3) Specialist practitioner worlds (EHR/FHIR, statutes, legacy POS/CSV rails), (4) Personal dogfooding friction, and (5) Direct sponsor/mentor RFPs & research forums (LessWrong/arXiv).
 >
 > **Honesty Fallback:** If the environment has no live web access or sponsor docs are private, NEVER fabricate URLs, dates, or issues—stop immediately and ask the user for the primary docs/links, or stamp `[UNVERIFIED — NO LIVE RESEARCH]` (which intentionally fails `research-gate.mjs` so unverified ideation is never disguised as verified).
 
@@ -87,9 +91,14 @@ Read `references/02-dual-brain-wall-walk-and-scamper.md`. Never brainstorm from 
    - **Wall 2 (`31.0%` qualitative share / Premise & Constraint Inversions):** Absurdity Inversion Wall *("Why is everyone doing it this backwards way?!")*.
    - **Wall 3 (`22.4%` qualitative share / Spectacle & Multimodal Play):** Boredom / Dead-Screen Wall *(what makes an exhausted judge sit up or touch it in 5s?)*.
 
-### Phase 3: Orthogonal Synthesis (3 In-Room Channels + Channel 4 Wild Domain Jump)
+### Phase 3: Mechanism-First Synthesis (6 Cognitive Origins + 4 Orthogonal Channels)
 
-Using the 5 Cerebral Lobes (`Frontal`, `Parietal`, `Temporal`, `Occipital`, `Insula`), Bloemer **Bisociation** (`Sponsor Stack × Unrelated Industrial/Physical Mechanism`), Musk **First Principles**, and **SCAMPER**, synthesize **3 strictly orthogonal In-Room candidates** plus **1 Wild Domain Jump (Out-of-Room) candidate**—never tweaks of the same concept:
+First run **Mechanism-First Decomposition** (replacing mechanical brainstorming):
+1. **Extract the Exact Invariant / Constraint:** Write the physical, mathematical, cryptographic, legal, or latency law governing the target system.
+2. **Locate the Failure Seam:** Pinpoint exactly where the incumbent breaks under real-world stress (measured in `[R2]`/`[R5]`).
+3. **Derive the Minimal Load-Bearing Mechanism:** Build the smallest atomic primitive that eliminates that break *without* forcing users off their existing rail.
+
+Ground candidates in the **6 Verified Cognitive Origins** distilled from all 3,939 winners (Unseen Legacy Rail / Zero-IT Sidecar, First-Hand Measured Anomaly, `<90-Day` Protocol Economic Seam, Unspoken Incentive/Trust Asymmetry, Sponsor Shame Point / Distribution Bottleneck, or Broken Medium Axiom) across **3 strictly orthogonal In-Room candidates** plus **1 Wild Domain Jump (Out-of-Room) candidate**—never tweaks of the same concept:
 
 - **Channel 1 — Proven Big-Company Category Port (`740 / 1,005 = 73.6%` via `--stats`):** Transplant a proven $1B–$100B giant into the frontier (`"Stripe for MCP"`, `"Terraform for Smart Contracts"`, `"Cursor for Surgery"`).
 - **Channel 2 — Brand-New Native Primitive (`151 / 1,005 = 15.0%` via `--stats`):** Build a capability that was physically/cryptographically **impossible 6 months ago** before this sponsor's API/sensor dropped (`ZKP2P`, `BlobScriptions`, `Through Their Eyes`, `CodeFlow Vision Pro`).

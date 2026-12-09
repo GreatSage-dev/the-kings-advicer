@@ -28,6 +28,8 @@ Before brainstorming, inspect real external primary sources (never marketing blu
   4. **`STATUTE_OR_DATA`:** Concrete public incident, regulatory statute, dataset, or quantitative benchmark casualty count.
   5. **`CROWD_CHECK`:** Prior winners or live project galleries proving what 20 average teams already built so `Layer-2 Crowd Collision` is verified, not guessed.
   6. **`DATA_SOURCE` (`[R4]`):** Tested live external API/feed URL, explicit HTTP status code (`200 OK`) or `SENSOR_OK`, and one real sample line. No receipt means that data source cannot appear in the pitch.
+  7. **`EMPIRICAL_PROBE` (`[R5]` — Strongly Recommended in `C3`/`C5`/`C7`/`C9`):** A 15-minute first-hand measurement script run *by you* against real on-chain state, live wallets, real contract math, or real agent traces to surface one quantified anomaly nobody else in the room measured.
+- **5 Quiet Primary Inspiration Channels (Avoid Viral Reddit/X/YouTube Echo Chambers):** If an idea came from a viral X thread or podcast, 40 other teams saw it too (`Layer-2 Crowd Collision`). Look instead at: (1) Primary protocol specs, EIPs, Rust/Solidity source & `<90d` changelogs, (2) Raw scraped on-chain/production datasets, (3) Specialist practitioner worlds (EHR/FHIR, statutes, legacy POS/CSV rails), (4) Personal dogfooding friction, and (5) Direct sponsor/mentor RFPs & research forums (LessWrong/arXiv).
 - **Anti-Bluff Bans (`research-gate.mjs` Hard-Fails):**
   - Bare marketing root homepages (e.g. `https://example.org/` or `https://vendor.com/`) with no deep path.
   - Devpost-only citations (reading only the hackathon page and inventing pains).
@@ -51,7 +53,22 @@ Drop 30,000-foot summaries. Walk second-by-second through what an actual actor e
 
 ---
 
-## 3. Orthogonal Synthesis (5 Lobes × Bisociation × First Principles × SCAMPER)
+## 3. Mechanism-First Synthesis (6 Verified Cognitive Origins × 4 Orthogonal Channels)
+
+Across all 3,939 winners in the corpus, `~70%` are clean category ports, while the deepest top 5–10% (`PayperLess`, `Podimetrics`, `BlobFusion`, `UniV4Backtester`, `KnowYourRights`, `KeyHaven`, `GibberLink`, `ORE`, `Baba Is You`) derived their idea from **Mechanism-First Decomposition** across **6 Verified Cognitive Origins**:
+
+### Mechanism-First Decomposition (Run Before Any SCAMPER / Framing Polish)
+1. **Extract the Exact Invariant / Constraint:** Write the physical, mathematical, cryptographic, legal, or latency law governing the target system (e.g., 128KB EIP-4844 blobs, Solana CU ceilings, `+2.2°C` diabetic plantar inflammation, `remove_liquidity.rs:95` LP lock).
+2. **Locate the Failure Seam:** Pinpoint exactly where the incumbent breaks under real stress (measured in `[R2]`/`[R5]`).
+3. **Derive the Minimal Load-Bearing Mechanism:** Build the smallest atomic primitive that eliminates that break *without* forcing users off their existing rail.
+
+### The 6 Verified Cognitive Origins (3,939-Winner Corpus)
+1. **Unseen Legacy Rail ("Zero-IT Sidecar"):** Route behind a dumb rail already on the counter (`PayperLess` gift-card POS, `ZKP2P` DKIM bank emails, `MyHeartRisk` EHR CDS Hooks, `Matthews Crossing` CSV layer).
+2. **First-Hand Measured Anomaly:** Scrape/measure real data yourself (`Podimetrics`, `KnowYourRights`, `UniV4Backtester`, `VoodRadar`, `Tidemark`).
+3. **`<90-Day` Protocol Economic Seam:** Read new specs/code and fix an immediate cost, latency, or math bug (`BlobFusion`, `Detox-Hook`, `Squeeze`, `ORE`).
+4. **Unspoken Incentive / Trust Asymmetry:** Ask who gets screwed even when doing the right thing (`ZeroTrustBounty`, `Cookie Jar Fund`, `Requisition`).
+5. **Sponsor Shame Point / Distribution Bottleneck:** Fix the #1 embarrassing flaw or growth blocker hurting the sponsor TODAY (`KeyHaven`, `CHOG STUDIO`, `GibberLink`).
+6. **Broken Medium Axiom:** Make the one rule everyone assumed was fixed code mutable (`Baba Is You`, `ORE`).
 
 Always generate **3 orthogonal In-Room candidates (Channels 1–3)** plus **1 Wild Domain Jump candidate (Channel 4)**—never 3 variations of the same tool:
 

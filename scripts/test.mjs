@@ -153,10 +153,10 @@ check("Bundled workflow_forensics_22.json has 22 unique GitHub-audited winners w
   assert.equal(repos.size, 22, "Expected 22 unique GitHub repository URLs");
 });
 
-check("Bundled graph.json has 3,848 nodes, 20,304 links, zero dangling endpoints, and conditional craft activation", () => {
+check("Bundled graph.json has 3,858 nodes, 20,324 links, zero dangling endpoints, and conditional craft activation", () => {
   const graph = JSON.parse(fs.readFileSync(path.join(ROOT, "data/graph.json"), "utf8"));
-  assert.equal(graph.nodes.length, 3848);
-  assert.equal(graph.links.length, 20304);
+  assert.equal(graph.nodes.length, 3858);
+  assert.equal(graph.links.length, 20324);
   const ids = new Set(graph.nodes.map((n) => n.id));
   for (const e of graph.links) {
     assert.ok(ids.has(e.source), `Dangling source ${e.source}`);
@@ -203,7 +203,7 @@ check("query-brain.mjs runs --stats, --tracks, --condition, --framing, and --nei
   assert.equal(stats.total_ecosystem_winners, 2500);
   assert.equal(stats.total_combined_winners, 3867);
   assert.equal(stats.total_workflow_forensics_repos, 22);
-  assert.equal(stats.graph_nodes, 3848);
+  assert.equal(stats.graph_nodes, 3858);
 
   // Conditional craft patterns surface ONLY for matched conditions (C2 gets all 5; C9 & C11-B get 0)
   const c2Nb = JSON.parse(runQ(["--neighbors", "cond_c2_day_zero_primitive", "--limit", "10", "--json"]).stdout);
