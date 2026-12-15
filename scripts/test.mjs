@@ -15,7 +15,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { lintBirthFrame } from "./frame-lint.mjs";
 import { validateResearchGate } from "./research-gate.mjs";
-import { auditSubmission, scanRulebookText } from "./submit-audit.mjs";
+import { auditSubmission, auditReadmeText, scanRulebookText } from "./submit-audit.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -153,14 +153,22 @@ check("Bundled workflow_forensics_22.json has 22 unique GitHub-audited winners w
   assert.equal(repos.size, 22, "Expected 22 unique GitHub repository URLs");
 });
 
-check("Bundled graph.json has 3,858 nodes, 20,324 links, zero dangling endpoints, and conditional craft activation", () => {
+check("Bundled graph.json has 3,865 nodes, 20,363 links, zero dangling endpoints, and conditional craft + README activation", () => {
   const graph = JSON.parse(fs.readFileSync(path.join(ROOT, "data/graph.json"), "utf8"));
-  assert.equal(graph.nodes.length, 3858);
-  assert.equal(graph.links.length, 20324);
+  assert.equal(graph.nodes.length, 3865);
+  assert.equal(graph.links.length, 20363);
   const ids = new Set(graph.nodes.map((n) => n.id));
   for (const e of graph.links) {
     assert.ok(ids.has(e.source), `Dangling source ${e.source}`);
     assert.ok(ids.has(e.target), `Dangling target ${e.target}`);
+  }
+  const condIds = graph.nodes.filter((n) => n.id.startsWith("cond_")).map((n) => n.id);
+  assert.equal(condIds.length, 13);
+  for (const cid of condIds) {
+    const bps = graph.links.filter((l) => l.target === cid && l.relation === "readme_blueprint_for");
+    const traps = graph.links.filter((l) => l.target === cid && l.relation === "readme_trap_in");
+    assert.equal(bps.length, 1, `Expected exactly 1 conditional README blueprint for ${cid}, got ${bps.length}`);
+    assert.equal(traps.length, 2, `Expected 2 universal README traps for ${cid}, got ${traps.length}`);
   }
 });
 
@@ -203,7 +211,7 @@ check("query-brain.mjs runs --stats, --tracks, --condition, --framing, and --nei
   assert.equal(stats.total_ecosystem_winners, 2500);
   assert.equal(stats.total_combined_winners, 3867);
   assert.equal(stats.total_workflow_forensics_repos, 22);
-  assert.equal(stats.graph_nodes, 3858);
+  assert.equal(stats.graph_nodes, 3865);
 
   // Conditional craft patterns surface ONLY for matched conditions (C2 gets all 5; C9 & C11-B get 0)
   const c2Nb = JSON.parse(runQ(["--neighbors", "cond_c2_day_zero_primitive", "--limit", "10", "--json"]).stdout);
@@ -682,6 +690,75 @@ await check("submit-audit.mjs blocks blank demo_url, 404 POST fakeouts, auth wal
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
+});
+
+await check("submit-audit.mjs auditReadmeText blocks boilerplate stubs and LLM text-only wallpaper, and passes visual proof-first READMEs", async () => {
+  // 1. Untouched Next.js boilerplate -> FAIL
+  const boiler = auditReadmeText("This is a Next.js project bootstrapped with create-next-app. Run npm run dev to start.");
+  assert.equal(boiler.ok, false);
+  assert.ok(boiler.failures.some((f) => f.includes("README_BOILERPLATE_OR_STUB")));
+
+  // 2. LLM text-only wallpaper (ASCII box + folder tree + table + 0 screenshots) -> FAIL
+  const llmWallpaper = [
+    "# Autonomous Synergy Protocol",
+    "An end-to-end decentralized orchestration layer for next-generation agent workflows across multiple chains and runtimes with full observability.",
+    "```",
+    "┌─────────┐   ┌──────────┐",
+    "│  Agent  │──►│ Contract │",
+    "└─────────┘   └──────────┘",
+    "├── src/",
+    "└── contracts/",
+    "```",
+    "| Module | Status |",
+    "| --- | --- |",
+    "| Engine | Ready |",
+    "Run npm install and npm run dev to start testing locally on your machine right now.",
+  ].join("\n");
+  const wallRes = auditReadmeText(llmWallpaper);
+  assert.equal(wallRes.ok, false);
+  assert.ok(wallRes.failures.some((f) => f.includes("README_LLM_TEXT_WALLPAPER")));
+
+  // 3. Empirical 1st-place proof-first README (punchline + live demo + video + real screenshot + Mermaid) -> PASS with 0 warnings
+  const winnerReadme = [
+    "# Parity",
+    "**Same asset. Different price.** A parity radar for tokenized real-world assets built on the CoinMarketCap v5 RWA API.",
+    "The S&P 500 has nine tokenized wrappers that traded a median 103 bps apart every hour over the last 30 days. Parity compares every wrapper against the listed stock and flags mispricing live.",
+    "**Live demo:** https://parity-radar.vercel.app  ",
+    "**Demo video:** https://youtu.be/sFDu41z_SCc (2:41)",
+    "![Parity radar](docs/radar.png)",
+    "## Architecture",
+    "```mermaid",
+    "flowchart LR",
+    "  A[CMC RWA API] --> B[Normalizer] --> C[Spread Engine]",
+    "```",
+  ].join("\n\n");
+  const winRes = auditReadmeText(winnerReadme);
+  assert.equal(winRes.ok, true, `Expected visual proof-first README to pass: ${winRes.failures.join("; ")}`);
+  assert.equal(winRes.warnings.length, 0, `Expected 0 warnings on clean README, got: ${winRes.warnings.join("; ")}`);
+
+  // 4. Wiring into auditSubmission({ readmeText })
+  const wiredFail = await auditSubmission({
+    demoUrl: "https://atprice.cash",
+    githubUrl: "https://github.com/org/atprice",
+    videoUrl: "https://youtu.be/abc123",
+    bounties: ["Build With XO"],
+    readmeText: llmWallpaper,
+    skipNetwork: true,
+  });
+  assert.equal(wiredFail.ok, false);
+  assert.ok(wiredFail.failures.some((f) => f.includes("README_LLM_TEXT_WALLPAPER")));
+
+  // 5. Condition-aware README checks (C7 expects Security + >=250 words; C11 expects Video; C1 catches >1200-word bloat)
+  const c7Warn = auditReadmeText(winnerReadme, { condition: "C7" });
+  assert.equal(c7Warn.ok, true);
+  assert.equal(c7Warn.stats.condition, "C7");
+  assert.equal(c7Warn.stats.archetype, "deep_settlement");
+  assert.ok(c7Warn.warnings.some((w) => w.includes("README_MISSING_SECURITY [C7]")));
+  assert.ok(c7Warn.warnings.some((w) => w.includes("README_TOO_THIN [C7]")));
+
+  const c1Bloat = auditReadmeText(winnerReadme + "\n\n" + "word ".repeat(1250), { condition: "C1" });
+  assert.equal(c1Bloat.stats.archetype, "fast_tactile_jam");
+  assert.ok(c1Bloat.warnings.some((w) => w.includes("README_LENGTH_BLOAT [C1]")));
 });
 
 console.log(`\nSummary: ${passed} checks passed.`);

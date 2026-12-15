@@ -3,17 +3,18 @@
  * submit-audit.mjs — Executable Pre-Submission Kill-Switch & Live Inspector.
  *
  * Built directly from empirical forensics across 3,957 verified winners vs. 22,816 paired
- * non-winners, 156 BLAZE-style DoraHacks rulebooks, 400 live demo probes, and 120 bare-cloned repos.
+ * non-winners, 156 BLAZE-style DoraHacks rulebooks, 400 live demo probes, 120 bare-cloned repos,
+ * and 3,228 live GitHub READMEs (2,136 verified winners vs. 1,092 paired same-hackathon controls).
  *
  * Blocks self-inflicted hackathon disqualifications BEFORE you click Submit:
  *  1. Triple-Proof completeness (Public GitHub + Live Non-GitHub Demo URL + Demo Video URL)
  *  2. Live HTTP GET on --demo-url (blocks 404/5xx, 401/403 Vercel auth walls, dead DNS)
  *  3. Live HTTP POST smoke tests on --probe-post routes (blocks static-JSON fakeouts / 404 APIs)
- *  4. Local/Remote GitHub repo integrity (publicly accessible, >2 commits, README, tests, zero TODO/mockData, commit-freeze check)
+ *  4. Local/Remote GitHub repo integrity (publicly accessible, >2 commits, README quality, tests, zero TODO/mockData, commit-freeze check)
  *  5. Live hackathon rulebook trap scanner (DoraHacks API or --rules-file):
  *     Mainnet, Roll Call/Telegram/Discord, Wallet/SDK, Pitch Deck Template, Commit Freeze, Single-Track Ban
  *  6. Track/Bounty stacking hygiene (warns on 0 bounties; FAILS on single-track-ban violation)
- *  7. Submission copy linting via frame-lint.mjs (--tagline / --submission-file)
+ *  7. Submission copy linting via frame-lint.mjs (--tagline / --submission-file) & README audit (--readme-file / --repo-dir)
  *
  * Usage:
  *   node scripts/submit-audit.mjs \
@@ -52,6 +53,147 @@ const NON_APP_HOSTS = [
 ];
 
 const PLACEHOLDER_HOSTS = ["localhost", "127.0.0.1", "0.0.0.0", "example.com", "placeholder"];
+
+const README_BOILERPLATE_RE =
+  /bootstrapped with \[?create[- ](?:next|react)[- ]app|getting started with create react app|this template provides a minimal setup to get react working in vite|foundry is a blazing fast, portable and modular toolkit|recommended ide setup.*volar/i;
+
+function normalizeConditionCode(cond) {
+  const c = String(cond || "").trim().toUpperCase();
+  if (!c) return "";
+  if (/^C10[-_]?B$/.test(c) || c.includes("C10B") || c.includes("VERTICAL_PRACTITIONER")) return "C10-B";
+  if (/^C11[-_]?B$/.test(c) || c.includes("C11B") || c.includes("COMMUNITY_MEME")) return "C11-B";
+  const m = c.match(/\bC(11|10|[1-9])\b/) || c.match(/COND_C(11|10|[1-9])_/);
+  return m ? `C${m[1]}` : "";
+}
+
+const CONDITION_README_PROFILES = {
+  C1: { archetype: "fast_tactile_jam", maxWords: 1200, minWords: 120 },
+  C4: { archetype: "fast_tactile_jam", maxWords: 1200, minWords: 120 },
+  "C11-B": { archetype: "fast_tactile_jam", maxWords: 1000, minWords: 100 },
+  C2: { archetype: "sdk_practitioner", maxWords: 1600, minWords: 200 },
+  C10: { archetype: "sdk_practitioner", maxWords: 1600, minWords: 200, expectSecurity: true, expectBench: true },
+  "C10-B": { archetype: "sdk_practitioner", maxWords: 1600, minWords: 200 },
+  C3: { archetype: "deep_settlement", maxWords: 2500, minWords: 250, expectArch: true },
+  C5: { archetype: "deep_settlement", maxWords: 2500, minWords: 250, expectArch: true, expectSecurity: true },
+  C7: { archetype: "deep_settlement", maxWords: 2500, minWords: 250, expectArch: true, expectSecurity: true },
+  C8: { archetype: "open_visual_sell", maxWords: 2000, minWords: 200 },
+  C11: { archetype: "open_visual_sell", maxWords: 2000, minWords: 200, expectVideo: true },
+  C6: { archetype: "quant_hardware", maxWords: 1500, minWords: 200, expectArch: true, expectBench: true },
+  C9: { archetype: "quant_hardware", maxWords: 1500, minWords: 200, expectArch: true, expectBench: true },
+};
+
+export function auditReadmeText(rawText, { condition = "" } = {}) {
+  const clean = String(rawText || "").replace(/\r\n/g, "\n");
+  const condCode = normalizeConditionCode(condition);
+  const profile = CONDITION_README_PROFILES[condCode] || null;
+  const failures = [];
+  const warnings = [];
+  const words = clean.split(/\s+/).filter(Boolean).length;
+  const mdImg = (clean.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length;
+  const htmlImg = (clean.match(/<img\s[^>]*src=/gi) || []).length;
+  const badges = (clean.match(/img\.shields\.io|badgen\.net|badge\.svg|shields\.io/gi) || []).length;
+  const screenshots = Math.max(0, mdImg + htmlImg - badges);
+  const hasAsciiBox = /[┌┐└┘├┤┬┴┼─│═║╔╗╚╝╠╣╦╩╬]|──►|\+--{2,}\+/.test(clean);
+  const hasDirTree = /(├──|└──)/.test(clean);
+  const hasMermaid = /```mermaid/i.test(clean);
+  const hasTable = /^\s*\|?[\s:-]+\|[\s|:-]+$/m.test(clean);
+  const hasLiveDemo =
+    /(vercel\.app|netlify\.app|fly\.dev|onrender\.com|railway\.app|pages\.dev|web\.app|firebaseapp\.com|streamlit\.app|huggingface\.co\/spaces|replit\.app|herokuapp\.com|github\.io|\blive\s+demo\b|\btry\s+it\b|\bdeployed\s+app\b)/i.test(
+      clean
+    );
+  const hasVideo =
+    /(youtube\.com|youtu\.be|loom\.com|vimeo\.com|tella\.tv|x\.com\/[^/\s]+\/status|twitter\.com\/[^/\s]+\/status|\.mp4\b|\bdemo\s+video\b|\bvideo\s+demo\b)/i.test(
+      clean
+    );
+  const hasArchSection = /^#{1,3}\s+.*(architecture|system\s+design|how\s+it\s+works|protocol|technical)/im.test(clean);
+  const hasSecuritySection = /^#{1,3}\s+.*(security|audit|threat|invariant|safety|privacy|compliance)/im.test(clean);
+  const hasBenchOrMetrics = /\b(benchmark|accuracy|f1|auc|latency|throughput|p95|p99|gas\s+cost|gas\s+saved)\b|\d+(\.\d+)?\s*(ms|%|tps|x\s+faster)/i.test(clean);
+  const isBoilerplate = README_BOILERPLATE_RE.test(clean) || words < 40;
+  const llmTextWallpaper = (hasAsciiBox || hasDirTree) && hasTable && screenshots === 0;
+  const maxWords = profile ? profile.maxWords : 2500;
+
+  if (isBoilerplate) {
+    failures.push(
+      `README_BOILERPLATE_OR_STUB: README is untouched framework boilerplate or <40 words (${words} words; 0.56x within-hackathon odds ratio across 3,228 repos).`
+    );
+  } else {
+    if (llmTextWallpaper) {
+      failures.push(
+        "README_LLM_TEXT_WALLPAPER: README mixes ASCII box/folder trees + Markdown tables with ZERO real screenshots (1.58x loser signature on DoraHacks). Add real product screenshots and replace ASCII boxes with a rendered Mermaid diagram or image."
+      );
+    }
+    if (screenshots === 0) {
+      warnings.push(
+        "README_NO_VISUAL_PROOF: 0 non-badge screenshots/images found (real screenshots carry 1.44x within-hackathon odds ratio and appear in 38.2% of Grand/Multi-prize winners)."
+      );
+    }
+    if (!hasLiveDemo && !hasVideo) {
+      warnings.push(
+        "README_NO_LIVE_OR_VIDEO_LINK: No live demo URL (1.57x OR) or demo video link (1.67x OR) found in README. Place Track + Live Demo + Video above the fold."
+      );
+    }
+    if ((hasAsciiBox || hasDirTree) && !llmTextWallpaper) {
+      warnings.push(
+        "README_ASCII_BOX_OR_TREE: ASCII architecture boxes and ├── folder trees are negative on both DoraHacks and Devfolio. Prefer a real screenshot or rendered Mermaid diagram (2.18x MH-OR)."
+      );
+    }
+    if (words > maxWords) {
+      warnings.push(
+        `README_LENGTH_BLOAT${condCode ? ` [${condCode}]` : ""}: README is ${words} words (exceeds ${maxWords}-word ceiling${condCode ? ` for ${condCode}` : ""}; Grand/Multi-prize median is 508 words). Trim to crisp proof-first sections.`
+      );
+    }
+    if (profile) {
+      if (words < profile.minWords) {
+        warnings.push(
+          `README_TOO_THIN [${condCode}]: README is only ${words} words (recommended >=${profile.minWords} words for ${condCode} ${profile.archetype} rooms).`
+        );
+      }
+      if (profile.expectArch && !hasArchSection && !hasMermaid) {
+        warnings.push(
+          `README_MISSING_ARCH [${condCode}]: 49-66% of ${condCode} winners include an Architecture / How It Works section or Mermaid diagram.`
+        );
+      }
+      if (profile.expectSecurity && !hasSecuritySection) {
+        warnings.push(
+          `README_MISSING_SECURITY [${condCode}]: 26-38% of ${condCode} winners include a Security / Invariants / Compliance section.`
+        );
+      }
+      if (profile.expectBench && !hasBenchOrMetrics) {
+        warnings.push(
+          `README_MISSING_BENCHMARKS [${condCode}]: ${condCode} winners lead with quantified benchmarks/metrics (latency, accuracy, throughput, or cost).`
+        );
+      }
+      if (profile.expectVideo && !hasVideo) {
+        warnings.push(
+          `README_MISSING_VIDEO [${condCode}]: 39% of ${condCode} Zero-Sponsor Open winners embed a narrated demo video link above the fold.`
+        );
+      }
+    }
+  }
+
+  return {
+    ok: failures.length === 0,
+    failures,
+    warnings,
+    stats: {
+      condition: condCode || null,
+      archetype: profile?.archetype || null,
+      words,
+      screenshots,
+      hasLiveDemo,
+      hasVideo,
+      hasMermaid,
+      hasAsciiBox,
+      hasDirTree,
+      hasTable,
+      hasArchSection,
+      hasSecuritySection,
+      hasBenchOrMetrics,
+      isBoilerplate,
+      llmTextWallpaper,
+    },
+  };
+}
 
 export function scanRulebookText(rawText) {
   const txt = String(rawText || "");
@@ -95,7 +237,7 @@ function checkDemoUrlFormat(demoUrl, { allowLocalhost = false } = {}) {
   return { ok: true, code: "OK", msg: "" };
 }
 
-function inspectLocalRepo(repoDir, { deadlineIso = "", commitFreeze = false, zeroMock = true } = {}) {
+function inspectLocalRepo(repoDir, { deadlineIso = "", commitFreeze = false, zeroMock = true, condition = "" } = {}) {
   const failures = [];
   const warnings = [];
   const stats = { commits: 0, testFiles: 0, hasReadme: false, afterDeadlineCommits: 0, mockHits: [] };
@@ -134,9 +276,18 @@ function inspectLocalRepo(repoDir, { deadlineIso = "", commitFreeze = false, zer
 
     const filesOut = execFileSync("git", ["-C", repoDir, "ls-files"], { encoding: "utf8", timeout: 10000 });
     const files = filesOut.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-    stats.hasReadme = files.some((f) => path.basename(f).toLowerCase() === "readme.md");
+    const readmeRel = files.find((f) => path.basename(f).toLowerCase() === "readme.md");
+    stats.hasReadme = Boolean(readmeRel);
     if (!stats.hasReadme) {
       failures.push("MISSING_README: Repository has no tracked README.md.");
+    } else {
+      const readmePath = path.join(repoDir, readmeRel);
+      if (fs.existsSync(readmePath)) {
+        const readmeAudit = auditReadmeText(fs.readFileSync(readmePath, "utf8"), { condition });
+        stats.readmeAudit = readmeAudit.stats;
+        failures.push(...readmeAudit.failures);
+        warnings.push(...readmeAudit.warnings);
+      }
     }
     const testFiles = files.filter((f) => /(^|\/)(test|tests|__tests__|spec)\/|\.(test|spec)\.(ts|tsx|js|jsx|mjs|py|sol|rs)$/i.test(f));
     stats.testFiles = testFiles.length;
@@ -238,6 +389,9 @@ export async function auditSubmission(opts = {}) {
     confirmed = [],
     tagline = "",
     submissionText = "",
+    readmeText = "",
+    readmeFile = "",
+    condition = "",
     repoDir = "",
     deadline = "",
     commitFreeze = false,
@@ -395,6 +549,7 @@ export async function auditSubmission(opts = {}) {
       deadlineIso: deadline,
       commitFreeze: commitFreeze || traps.commit_window_freeze,
       zeroMock,
+      condition,
     });
     checks.repo = repoRes.stats;
     failures.push(...repoRes.failures);
@@ -413,6 +568,18 @@ export async function auditSubmission(opts = {}) {
     checks.submission_lint = { ok: sLint.ok, wordCount: sLint.wordCount };
     for (const f of sLint.failures) failures.push(`SUBMISSION_COPY_LINT: ${f}`);
     for (const w of sLint.warnings) warnings.push(`SUBMISSION_COPY_LINT: ${w}`);
+  }
+
+  // 7. Standalone README audit (when --readme-file or readmeText is passed without --repo-dir)
+  let rawReadme = String(readmeText || "");
+  if (!rawReadme && readmeFile && fs.existsSync(readmeFile)) {
+    rawReadme = fs.readFileSync(readmeFile, "utf8");
+  }
+  if (rawReadme && !checks.repo?.readmeAudit) {
+    const rAudit = auditReadmeText(rawReadme, { condition });
+    checks.readme_audit = rAudit.stats;
+    failures.push(...rAudit.failures);
+    warnings.push(...rAudit.warnings);
   }
 
   return {
@@ -451,6 +618,8 @@ function parseCliArgs(argv) {
     else if (k === "--confirmed") opts.confirmed.push(...parseCsv(next()));
     else if (k === "--tagline") opts.tagline = next();
     else if (k === "--submission-file") opts.submissionText = fs.readFileSync(next(), "utf8");
+    else if (k === "--readme-file") opts.readmeFile = next();
+    else if (k === "--condition") opts.condition = next();
     else if (k === "--repo-dir") opts.repoDir = next();
     else if (k === "--deadline") opts.deadline = next();
     else if (k === "--commit-freeze") opts.commitFreeze = true;
