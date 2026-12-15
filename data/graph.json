@@ -43994,6 +43994,30 @@
       "rationale": "Leaving framework default READMEs or <40-word stubs cuts winning odds nearly in half across 162 matched hackathons (0.56x MH-OR).",
       "source_file": "README_STUDY_REPORT.md",
       "source_location": "L1"
+    },
+    {
+      "id": "pat_real_world_standard_anchor",
+      "label": "Conditional Idea Anchor (C2/C3/C5/C7/C10-B): Real-World Standard or Existing Protocol Anchor (1.64x overall MH-OR, 2.15x in 15+d incubators; anchor to a respected spec/protocol/test suite like Uniswap V3, libiec61850, ERC-5564, FHIR, or POSIX/QNX instead of inventing a custom toy demo; do NOT force in C1/C4/C8/C11)",
+      "_origin": "semantic",
+      "community": 0,
+      "community_name": "Conditional Ideation Craft Patterns",
+      "file_type": "concept",
+      "norm_label": "conditional idea anchor: real-world standard or existing protocol anchor",
+      "rationale": "Across 329 matched hackathons (17,851 paired projects), anchoring to an existing production protocol (1.64x MH-OR; 2.15x in 15+d incubators) or formal standard (1.36x in 3,228 READMEs; 1.48x in 15+d) is the #1 idea-level lift in C2/C3/C5/C7/C10-B, while irrelevant in C1/C4/C8/C11.",
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "pat_hard_clock_governor",
+      "label": "Execution Scope Governor: Hard Clock Governor (<=72h sprint: 1 atomic primitive/binary [1.47x], 1 live execution, 1 adversarial tamper test [1.90x], 1 crisp README, 1 <3m video; 15+d incubator: deep real-protocol [2.15x] + formal standard [1.48x] integration)",
+      "_origin": "semantic",
+      "community": 0,
+      "community_name": "Conditional Ideation Craft Patterns",
+      "file_type": "concept",
+      "norm_label": "execution scope governor: hard clock governor",
+      "rationale": "Matches deliverable scope strictly to actual remaining hours so short sprints ship one bulletproof atomic loop (avoiding <3h last-minute dumps at 16.5% win rate vs 25.4-28.4% focused builds) while long incubators ship real-protocol depth.",
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1"
     }
   ],
   "links": [
@@ -255084,6 +255108,149 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1,
       "source_file": "README_STUDY_REPORT.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_real_world_standard_anchor",
+      "target": "cond_c2_day_zero_primitive",
+      "relation": "anchors_condition",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_real_world_standard_anchor",
+      "target": "cond_c3_venture_incubator",
+      "relation": "anchors_condition",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_real_world_standard_anchor",
+      "target": "cond_c5_enterprise_fintech",
+      "relation": "anchors_condition",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_real_world_standard_anchor",
+      "target": "cond_c7_deterministic_benchmark",
+      "relation": "anchors_condition",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_real_world_standard_anchor",
+      "target": "cond_c10b_vertical_practitioner",
+      "relation": "anchors_condition",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_hard_clock_governor",
+      "target": "cond_c1_tabletop_spectacle",
+      "relation": "governs_clock_for",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_hard_clock_governor",
+      "target": "cond_c2_day_zero_primitive",
+      "relation": "governs_clock_for",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_hard_clock_governor",
+      "target": "cond_c3_venture_incubator",
+      "relation": "governs_clock_for",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_hard_clock_governor",
+      "target": "cond_c5_enterprise_fintech",
+      "relation": "governs_clock_for",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_hard_clock_governor",
+      "target": "cond_c6_scientific_edge_hw",
+      "relation": "governs_clock_for",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_hard_clock_governor",
+      "target": "cond_c7_deterministic_benchmark",
+      "relation": "governs_clock_for",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_hard_clock_governor",
+      "target": "cond_c10_conservative_corp",
+      "relation": "governs_clock_for",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
+      "source_location": "L1",
+      "weight": 1
+    },
+    {
+      "source": "pat_hard_clock_governor",
+      "target": "cond_c10b_vertical_practitioner",
+      "relation": "governs_clock_for",
+      "_origin": "semantic",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1,
+      "source_file": "HIDDEN_GOLD_IDEA_STUDY.md",
       "source_location": "L1",
       "weight": 1
     }

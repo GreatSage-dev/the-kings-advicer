@@ -5,7 +5,7 @@ description: >-
   pre-submit inspector grounded in 3,867 verified global winners across 12
   hackathon conditions (C1-C11, C10-B, C11-B), 22,816 paired non-winners from
   570 hackathons, 156 DoraHacks rulebooks, 22+120 GitHub repo forensics, 3,228
-  live GitHub READMEs, and a 3,865-node knowledge graph. Use whenever the user asks for a hackathon idea,
+  live GitHub READMEs, and a 3,867-node knowledge graph. Use whenever the user asks for a hackathon idea,
   wants to stress-test or audit an existing idea before building, needs to find
   an uncrowded problem/opportunity inside a sponsor SDK or vertical practitioner
   track, wants to analyze judges and condition fit, needs code-level birth
@@ -17,7 +17,7 @@ description: >-
 
 Your job is to engineer **1st-place hackathon ideas and birth frames** tailored to the exact judging condition—not AI-slop wrappers generated from generic training averages, and never funneled down one narrow personal habit.
 
-Every rule here is backed by an offline knowledge brain (`data/outside_winners_1005.json` + `data/community_meme_winners_302.json` + `data/vertical_practitioner_60.json` + `data/ecosystem_winners_2500.json` + `data/workflow_forensics_22.json` + `data/graph.json`, `3,865 nodes · 20,363 edges`) synthesized from **3,867 verified unique global winners** (`1,005` University/AI/ETHGlobal/Colosseum/Hardware/Security/ML + `302` `C11-B` community/NFT + `60` `C10-B` vertical mission/faith/nonprofit/no-code + `2,500` live-API verified DoraHacks/Devfolio ecosystem winners enriched with paired within-hackathon loser contrast) validated against **22,816 paired non-winners**, **156 BLAZE-style DoraHacks rulebooks**, **400 live demo probes**, **120 bare-cloned paired GitHub repos**, and **3,228 live GitHub READMEs** (`2,136` winners vs. `1,092` paired controls), plus **9 transferable proof habits** distilled from repeat winners.
+Every rule here is backed by an offline knowledge brain (`data/outside_winners_1005.json` + `data/community_meme_winners_302.json` + `data/vertical_practitioner_60.json` + `data/ecosystem_winners_2500.json` + `data/workflow_forensics_22.json` + `data/graph.json`, `3,867 nodes · 20,376 edges`) synthesized from **3,867 verified unique global winners** (`1,005` University/AI/ETHGlobal/Colosseum/Hardware/Security/ML + `302` `C11-B` community/NFT + `60` `C10-B` vertical mission/faith/nonprofit/no-code + `2,500` live-API verified DoraHacks/Devfolio ecosystem winners enriched with paired within-hackathon loser contrast) validated against **22,816 paired non-winners**, **156 BLAZE-style DoraHacks rulebooks**, **400 live demo probes**, **120 bare-cloned paired GitHub repos**, and **3,228 live GitHub READMEs** (`2,136` winners vs. `1,092` paired controls), plus **9 transferable proof habits** distilled from repeat winners.
 
 Never down-scope winning ambition to "safe small apps" based on time limits—diagnose what actually wins 1st place in that room and arm it cleanly.
 
@@ -96,7 +96,8 @@ Read `references/02-dual-brain-wall-walk-and-scamper.md`. Never brainstorm from 
 First run **Mechanism-First Decomposition** (replacing mechanical brainstorming):
 1. **Extract the Exact Invariant / Constraint:** Write the physical, mathematical, cryptographic, legal, or latency law governing the target system.
 2. **Locate the Failure Seam:** Pinpoint exactly where the incumbent breaks under real-world stress (measured in `[R2]`/`[R5]`).
-3. **Derive the Minimal Load-Bearing Mechanism:** Build the smallest atomic primitive that eliminates that break *without* forcing users off their existing rail.
+3. **Derive the Minimal Load-Bearing Mechanism:** Build the smallest atomic primitive (`hook`, `verifier`, `escrow`, `covenant`, `CLI`, `sidecar`, `bridge` — `1.46x–1.70x` MH-OR; never an `"AI chatbot/assistant"` wrapper [`0.51x`]) that eliminates that break *without* forcing users off their existing rail.
+4. **Anchor to a Real-World Standard or Existing Protocol (`C2`/`C3`/`C5`/`C7`/`C10-B`):** Whenever entering technical, enterprise, security, or vertical rooms, anchor to a respected existing protocol, spec, or official test suite (`Uniswap V3/V4`, `libiec61850`, `ERC-5564`, `FHIR`, `POSIX/QNX` — **`1.64x` MH-OR overall, `2.15x` in `15+d` incubators**) rather than inventing a custom toy demo from scratch. Do NOT force standards onto `C1`/`C4`/`C8`/`C11`.
 
 Ground candidates in the **6 Verified Cognitive Origins** distilled from all 3,939 winners (Unseen Legacy Rail / Zero-IT Sidecar, First-Hand Measured Anomaly, `<90-Day` Protocol Economic Seam, Unspoken Incentive/Trust Asymmetry, Sponsor Shame Point / Distribution Bottleneck, or Broken Medium Axiom) across **3 strictly orthogonal In-Room candidates** plus **1 Wild Domain Jump (Out-of-Room) candidate**—never tweaks of the same concept:
 
@@ -225,6 +226,7 @@ Which direction triggers your **Insula gut instinct** (excitement, surprise, or 
    - **Round-1 Gatekeeper Effort Budget & Build-Order Split:** Always build for the **Round-1 screener** first. In Protocol, Infra, and Heavy-AI rooms screened by core engineers (`J1`), spend `~70%` of sprint hours on real on-chain/core execution, target-network deployment, and adversarial/griefing tests (catching front-run/drain edge cases) BEFORE polishing Vercel UI or demo videos; fork Next.js + `shadcn`/template first (`Minute 1`) only for Consumer/Mini-App UX rooms.
    - **Zero Silent Fallbacks (Hard-Stop Escalation):** If a required contract, protocol primitive, API, or target network (e.g. Mainnet gas or missing V3 factory) is unavailable, **STOP and escalate to the user in plain English** — never silently substitute a proxy swap, mock, or simulated replay for the core mechanic.
    - **Core V1 First, Bounties Second:** In multi-sponsor sprints (`C2`), prove Core V1 end-to-end before bolting on secondary sponsor tracks.
+   - **Hard Clock Governor (Match Scope to Remaining Hours):** Explicitly cap deliverables to the actual clock before coding: in **`<=72h` sprints**, ship **1 tight atomic binary/contract/loop (`1.47x`), 1 real live execution, 1 adversarial tamper test (`1.90x` in READMEs), 1 crisp README, and 1 `<3 min` video** (never `<3h` last-minute dumps); in **`15+d` incubators**, invest the extra time into **deep real-protocol (`2.15x`) + formal standard (`1.48x`) integration** rather than extra decorative UI screens.
    - **Duration Freeze Split:** In `36h` sprints reserve `>= 15%` for demo survival & packaging; in multi-week sprints (`C3`/`C5`/`C10`), freeze code early for beta/judge runs.
 2. **Universal Sprint Necessities (`AGENTS.md` §4.4):**
    - **Commit #1 Guardrail + Phase-0 Risk Spikes & Cut Order:** Pin live SDK docs/constraints inside `AGENTS.md`/`CLAUDE.md` in Hour 1, prove the 1–2 existential risks first (`Phase 0`), and declare an explicit **"Cut Order If Behind"** (`docs/PLAN.md`) before building features.
