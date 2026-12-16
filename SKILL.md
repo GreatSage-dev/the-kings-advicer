@@ -82,7 +82,7 @@ Read `references/02-dual-brain-wall-walk-and-scamper.md`. Never brainstorm from 
 >
 > **Honesty Fallback:** If the environment has no live web access or sponsor docs are private, NEVER fabricate URLs, dates, or issues—stop immediately and ask the user for the primary docs/links, or stamp `[UNVERIFIED — NO LIVE RESEARCH]` (which intentionally fails `research-gate.mjs` so unverified ideation is never disguised as verified).
 
-1. **Wide Primary-Source Dragnet (The LLM Superpower):** Search sponsor changelogs (<90 days verified against today's date), GitHub Issues (`is:issue is:open sort:comments-desc`), Discord/forum complaints (`"workaround"`, `"manually"`, `"broken"`, `"annoying"`, `"impossible"`), and practitioner threads. Verify calendar reality, Step-Zero completeness, and primary receipts before Phase 3:
+1. **Wide Primary-Source Dragnet (The LLM Superpower):** Search sponsor changelogs (<90 days verified against today's date), GitHub Issues (`is:issue is:open sort:comments-desc`), Discord/forum complaints and lead-user homemade fixes (`"I made a spreadsheet"`, `"I wrote a script"`, `"my workaround is"`, `"we track it manually"`, `"broken"`, `"annoying"`, `"impossible"`), and practitioner threads. Verify calendar reality, Step-Zero completeness, and primary receipts before Phase 3:
    ```bash
    node scripts/research-gate.mjs --dossier-only --require-step0 --today <YYYY-MM-DD> --file <dossier.md>
    ```
