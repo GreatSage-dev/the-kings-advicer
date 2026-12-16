@@ -98,6 +98,7 @@ First run **Mechanism-First Decomposition** (replacing mechanical brainstorming)
 2. **Locate the Failure Seam:** Pinpoint exactly where the incumbent breaks under real-world stress (measured in `[R2]`/`[R5]`).
 3. **Derive the Minimal Load-Bearing Mechanism:** Build the smallest atomic primitive (`hook`, `verifier`, `escrow`, `covenant`, `CLI`, `sidecar`, `bridge` — `1.46x–1.70x` MH-OR; never an `"AI chatbot/assistant"` wrapper [`0.51x`]) that eliminates that break *without* forcing users off their existing rail.
 4. **Anchor to a Real-World Standard or Existing Protocol (`C2`/`C3`/`C5`/`C7`/`C10-B`):** Whenever entering technical, enterprise, security, or vertical rooms, anchor to a respected existing protocol, spec, or official test suite (`Uniswap V3/V4`, `libiec61850`, `ERC-5564`, `FHIR`, `POSIX/QNX` — **`1.64x` MH-OR overall, `2.15x` in `15+d` incubators**) rather than inventing a custom toy demo from scratch. Do NOT force standards onto `C1`/`C4`/`C8`/`C11`.
+5. **Apply Only the 2 SCAMPER Winner-Edge Moves (Skip Crowded 7-Letter Lists):** Since `50.4%` of losers already use *Adapt/Combine/Modify*, sharpen your candidate with the 2 empirical edge moves: **`E — Eliminate` (`1.49x` MH-OR; `1.41x` with `Combine`/`Substitute` — best in `C7`/`C2`/`C3`/`C5`/`C11`)** by deleting one hated friction completely (lockup, custody, signup, gas, migration), or **`P — Put to Another Use + Real-Time` (`1.63x` MH-OR — best in `C4`/`C10-B`/`C11`/`C2`)** by repurposing an existing/legacy/idle artifact into an instant live tool.
 
 Ground candidates in the **6 Verified Cognitive Origins** distilled from all 3,939 winners (Unseen Legacy Rail / Zero-IT Sidecar, First-Hand Measured Anomaly, `<90-Day` Protocol Economic Seam, Unspoken Incentive/Trust Asymmetry, Sponsor Shame Point / Distribution Bottleneck, or Broken Medium Axiom) across **3 strictly orthogonal In-Room candidates** plus **1 Wild Domain Jump (Out-of-Room) candidate**—never tweaks of the same concept:
 
@@ -220,7 +221,12 @@ Which direction triggers your **Insula gut instinct** (excitement, surprise, or 
 
 ## Stage 2 Hand-Off: Building Inside `King's Court` (`AGENTS.md`)
 
-`the-kings-advicer` is the **Pre-Code Brain** (Track Selection `Phase 0`, Condition Routing `C1`–`C11`, Dual-Brain Wall-Walk, Smart-Loser Gate, and `F1`–`F7` Birth Framing). Once the user locks their **Taste Call**, hand the winning 4-Line Birth Frame directly into **King's Court Execution** (`AGENTS.md` Sections 4–8):
+`the-kings-advicer` is the **Pre-Code Brain** (Track Selection `Phase 0`, Condition Routing `C1`–`C11`, Dual-Brain Wall-Walk, Smart-Loser Gate, and `F1`–`F7` Birth Framing). Once the user locks their **Taste Call**, run the **3-Checkpoint Decision Gate** (3 minutes before writing code), then execute inside **King's Court** (`AGENTS.md` Sections 4–8):
+
+0. **3-Checkpoint Decision Gate + Rival Counter-Check (Mandatory Pre-Code Fork Check):** Compare **Option A vs. Option B** at 3 forks, pick the least-weak choice, and run a 1-line **Rival Counter-Check** (*"How could a same-niche rival still beat this exact choice?"*):
+   - *Checkpoint 1 (User Friction / `E — Eliminate`):* What must the user lock up, sign, install, or trust? Pick the lower-friction flow.
+   - *Checkpoint 2 (Real-Primitive / Zero-Fake):* Does this execute the real core standard/contract on the target network, or simulate/substitute part of it? Re-run immediately if a mid-sprint blocker hits.
+   - *Checkpoint 3 (Hostile Break & Round-1 Screener):* What is the easiest 1-line attack on our main function (e.g., front-run/griefing), and what does the Round-1 judge inspect first?
 
 1. **Conditional Execution Workflow (`01-conditional-routing-matrix.md` Section 4 & `node scripts/query-brain.mjs --workflow <C1–C11>`):**
    - **Round-1 Gatekeeper Effort Budget & Build-Order Split:** Always build for the **Round-1 screener** first. In Protocol, Infra, and Heavy-AI rooms screened by core engineers (`J1`), spend `~70%` of sprint hours on real on-chain/core execution, target-network deployment, and adversarial/griefing tests (catching front-run/drain edge cases) BEFORE polishing Vercel UI or demo videos; fork Next.js + `shadcn`/template first (`Minute 1`) only for Consumer/Mini-App UX rooms.
