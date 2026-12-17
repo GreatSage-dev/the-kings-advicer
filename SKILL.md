@@ -37,7 +37,7 @@ Never down-scope winning ambition to "safe small apps" based on time limits—di
 
 Read `references/01-conditional-routing-matrix.md` (Section 0). Never choose tracks by prize size alone or try to farm 5+ unrelated bounties:
 
-1. **Run Track Arbitrage Triage & Transcribe Step Zero:** Inspect all main tracks and sponsor bounties (`query-brain.mjs --tracks` supports optional `[subs=N, prize=$X, slots=K]` EV and per-slot crowding metadata and marks unknown non-SDK tracks as `UNKNOWN_CROWDING_VERIFY` — never silently assuming `HIGH_EV_SNIPER` or skipping multi-winner sponsor bounties), and lock an explicit **Step Zero Eligibility Block** (exact required network e.g. Mainnet vs. Testnet, exact UTC deadline, live web URL / template / roll call rules):
+1. **Run Track Arbitrage Triage & Transcribe Step Zero:** Inspect all main tracks and sponsor bounties (`query-brain.mjs --tracks` supports optional `[subs=N, prize=$X, slots=K]` EV and per-slot crowding metadata and marks unknown non-SDK tracks as `UNKNOWN_CROWDING_VERIFY` — never silently assuming `HIGH_EV_SNIPER` or skipping multi-winner sponsor bounties), and lock an explicit **Step Zero Eligibility Block** (exact required network e.g. Mainnet vs. Testnet, deploy timelock / gas limit / funding mechanics, exact UTC deadline, live web URL / template / roll call rules):
    ```bash
    node scripts/query-brain.mjs --tracks "<track1 [subs=138, prize=$5000, slots=3],bounty1 [subs=55, prize=$5400, slots=8],...>"
    ```
@@ -226,7 +226,7 @@ Which direction triggers your **Insula gut instinct** (excitement, surprise, or 
 0. **3-Checkpoint Decision Gate + Rival Counter-Check (Mandatory Pre-Code Fork Check):** Compare **Option A vs. Option B** at 3 forks, pick the least-weak choice, and run a 1-line **Rival Counter-Check** (*"How could a same-niche rival still beat this exact choice?"*):
    - *Checkpoint 1 (User Friction / `E — Eliminate`):* What must the user lock up, sign, install, or trust? Pick the lower-friction flow.
    - *Checkpoint 2 (Real-Primitive / Zero-Fake):* Does this execute the real core standard/contract on the target network, or simulate/substitute part of it? Re-run immediately if a mid-sprint blocker hits.
-   - *Checkpoint 3 (Hostile Break & Round-1 Screener):* What is the easiest 1-line attack on our main function (e.g., front-run/griefing), and what does the Round-1 judge inspect first?
+   - *Checkpoint 3 (Hostile Break, Unforgeable Write-Path & Round-1 Screener):* What is the easiest 1-line attack on our main function (e.g., front-run/griefing), does it execute real state-changing writes verified from an unforgeable source (not read-only `Render` or self-reported state), and what does the Round-1 judge inspect first?
 
 1. **Conditional Execution Workflow (`01-conditional-routing-matrix.md` Section 4 & `node scripts/query-brain.mjs --workflow <C1–C11>`):**
    - **Round-1 Gatekeeper Effort Budget & Build-Order Split:** Always build for the **Round-1 screener** first. In Protocol, Infra, and Heavy-AI rooms screened by core engineers (`J1`), spend `~70%` of sprint hours on real on-chain/core execution, target-network deployment, and adversarial/griefing tests (catching front-run/drain edge cases) BEFORE polishing Vercel UI or demo videos; fork Next.js + `shadcn`/template first (`Minute 1`) only for Consumer/Mini-App UX rooms.
